@@ -1,0 +1,2145 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ЭкоМир</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: sticky pill-nav header, hero band (text / mascot / points card), game row, then separate Rating and Nature views switched by hash. */
+:root{
+  --bg:#f4f8ec;
+  --surface:#ffffff;
+  --surface-2:#e9f1dd;
+  --fg:#1d3822;
+  --muted:#52705a;
+  --line:#d3e0c5;
+  --brand:#2c6a31;
+  --brand-fg:#ffffff;
+  --brand-2:#5aae3f;
+  --gold:#f0b429;
+  --gold-soft:#fff4d0;
+  --sky:#2f80c4;
+  --hill-a:#cfe5b4;
+  --hill-b:#a9d08a;
+  --glow:#dcefc4;
+  --shadow:0 6px 22px rgba(35,80,40,.12);
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c12;--surface:#172a1b;--surface-2:#1e3523;--fg:#e8f2e1;--muted:#9db8a0;--line:#2b4630;
+    --brand:#7fcf6c;--brand-fg:#0c1a0f;--brand-2:#a5df8f;--gold:#f4c04a;--gold-soft:#3a3115;--sky:#6db6ee;
+    --hill-a:#1c3622;--hill-b:#244a2c;--glow:#1b3a22;--shadow:0 6px 22px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c12;--surface:#172a1b;--surface-2:#1e3523;--fg:#e8f2e1;--muted:#9db8a0;--line:#2b4630;
+  --brand:#7fcf6c;--brand-fg:#0c1a0f;--brand-2:#a5df8f;--gold:#f4c04a;--gold-soft:#3a3115;--sky:#6db6ee;
+  --hill-a:#1c3622;--hill-b:#244a2c;--glow:#1b3a22;--shadow:0 6px 22px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.1}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ico{width:1.25em;height:1.25em;flex:none;vertical-align:middle}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.head-in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-block:.75rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.65rem;letter-spacing:.03em;color:var(--brand);text-decoration:none}
+.brand svg{width:2.2rem;height:2.2rem}
+.nav{order:3;width:100%;display:flex;gap:.25rem;padding:.3rem;background:var(--surface-2);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.nav button{display:flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--fg);font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap;cursor:pointer}
+.nav a:hover,.nav button:hover{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.nav [aria-current="page"]{background:var(--brand);color:var(--brand-fg)}
+.chip{margin-left:auto;display:flex;align-items:center;gap:.5rem;padding:.4rem .9rem .4rem .45rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-weight:800;box-shadow:var(--shadow)}
+.chip svg{width:1.7rem;height:1.7rem}
+@media (min-width:960px){
+  .nav{order:0;width:auto;margin-inline:auto}
+  .chip{margin-left:0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.4rem;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-fg);font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.sm{padding:.55rem 1.1rem;font-size:.95rem}
+.btn svg{width:1em;height:1em}
+
+/* hero */
+.hero-band{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 50% 20%,var(--glow),transparent 70%)}
+.deco{position:absolute;pointer-events:none;opacity:.9}
+.deco.l{left:-30px;top:20px;width:130px}
+.deco.r{right:-30px;top:-10px;width:150px;transform:scaleX(-1)}
+.hero{position:relative;display:grid;gap:1.5rem 2rem;align-items:center;padding-block:1.25rem 2rem}
+.hero h1{font-size:clamp(2.3rem,6vw,3.7rem);font-weight:800;color:var(--brand)}
+.hero .lead{margin-top:1rem;font-size:1.1rem;color:var(--muted);max-width:34rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.earth{width:min(100%,380px);margin-inline:auto;display:block}
+@media (prefers-reduced-motion:no-preference){.earth{animation:bob 6s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (min-width:760px){.hero{grid-template-columns:1fr 1fr}.points{grid-column:1/-1}}
+@media (min-width:1120px){.hero{grid-template-columns:1.15fr .9fr .9fr}.points{grid-column:auto}}
+
+.points{position:relative;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:1.3rem 1.4rem}
+.points .lbl{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-weight:700}
+.points .lbl svg{width:1.5rem;height:1.5rem;color:var(--brand)}
+.points .big{display:flex;align-items:center;gap:.75rem;margin-top:.4rem;font-size:2.4rem;font-weight:800;line-height:1.1}
+.points .big svg{width:3rem;height:3rem;flex:none}
+.points .usd{margin-top:.25rem;color:var(--muted);font-weight:500;font-size:.95rem}
+.points hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.lvl{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.15rem}
+.lvl svg{width:1.7rem;height:1.7rem;color:var(--gold)}
+.bar{height:12px;border-radius:99px;background:var(--surface-2);margin-top:.8rem;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .5s}
+.bar-lbl{display:flex;justify-content:space-between;gap:.5rem;margin-top:.45rem;font-size:.85rem;color:var(--muted);font-weight:500}
+.trophy{position:absolute;right:.8rem;top:-1.6rem;width:4rem}
+
+/* how it works */
+.how{margin-bottom:1.5rem;padding:1.4rem;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how h3{font-size:1.05rem;margin-bottom:.3rem}
+.how p{color:var(--muted);font-size:.95rem}
+.how .n{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--brand);color:var(--brand-fg);font-weight:800;margin-bottom:.5rem}
+
+/* sections */
+.sec{padding-block:1.4rem 0;scroll-margin-top:140px}
+.sec-h{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.sec-h svg{width:2rem;height:2rem;color:var(--brand)}
+.sec-h h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:800}
+.sec-h::after{content:"";flex:1;height:1px;background:var(--line);min-width:1rem}
+
+.games{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.game{display:grid;grid-template-columns:112px 1fr;gap:1rem;padding:.8rem;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);min-width:0}
+.game .art{width:112px;height:100%;min-height:128px;border-radius:16px;overflow:hidden;display:block}
+.game .art svg{width:100%;height:100%;display:block}
+.g-body{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.g-body h3{font-size:1.2rem;font-weight:800}
+.g-body p{color:var(--muted);font-size:.95rem}
+.g-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;justify-content:space-between;padding-top:.4rem}
+.meta{display:grid;gap:.1rem;font-size:.85rem;color:var(--muted);font-weight:500}
+.meta span{display:flex;align-items:center;gap:.35rem}
+.meta .ico{color:var(--brand);width:1.05em;height:1.05em}
+.meta b{color:var(--brand)}
+
+
+.band{margin-top:1.6rem;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:1.4rem}
+.rate-card{background:var(--brand);color:var(--brand-fg)}
+.rate-card .eq{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.1;margin-top:.4rem}
+.rate-card p{margin-top:.6rem;opacity:.92}
+.rate-card small{display:block;margin-top:1rem;opacity:.8}
+.rate-card .k{font-weight:700;opacity:.9}
+.mini{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
+.mini li{display:flex;align-items:center;gap:.7rem}
+.mini .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .pp{font-weight:800;color:var(--brand)}
+.card h3{font-size:1.25rem;font-weight:800}
+.card .more{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:800;color:var(--brand);text-decoration:none}
+.card .more svg{width:1.1em;height:1.1em}
+
+.why-teaser{margin-top:1.2rem;display:grid;gap:1rem;grid-template-columns:auto 1fr;align-items:center;background:var(--surface-2);border-radius:24px;padding:1.2rem 1.4rem}
+.why-teaser svg.big{width:56px;height:56px}
+.why-teaser p{color:var(--muted)}
+.why-teaser h3{font-size:1.2rem;margin-bottom:.25rem}
+.why-teaser .btn{grid-column:1/-1;justify-self:start}
+@media(min-width:720px){.why-teaser{grid-template-columns:auto 1fr auto}.why-teaser .btn{grid-column:auto}}
+
+.medal,.rk{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;font-weight:800;font-size:.95rem;flex:none;font-variant-numeric:tabular-nums}
+.medal.g1{background:#f0b429;color:#3b2a00}.medal.g2{background:#c5ccd3;color:#202a32}.medal.g3{background:#d9985f;color:#3a2108}
+.av{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:hsl(var(--h) 42% 36%);color:#fff;font-weight:800;flex:none}
+
+/* views */
+.view{padding-bottom:2rem}
+.page-h{padding-block:1.5rem .5rem}
+.page-h h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--brand)}
+.page-h p{margin-top:.6rem;color:var(--muted);max-width:40rem;font-size:1.05rem}
+
+.tabs{display:inline-flex;gap:.25rem;padding:.3rem;background:var(--surface-2);border-radius:999px;margin-block:1rem;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:.5rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-fg)}
+.board{list-style:none;margin:0;padding:.5rem;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);display:grid;gap:.15rem}
+.row{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.8rem;align-items:center;padding:.7rem .8rem;border-radius:16px}
+.row:nth-child(-n+3){background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.who{display:flex;align-items:center;gap:.7rem;min-width:0}
+.who>span:last-child{display:grid;min-width:0}
+.who b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{color:var(--muted);font-size:.85rem}
+.pt{text-align:right;display:grid}
+.pt b{font-weight:800;font-size:1.1rem;color:var(--brand)}
+.pt small{color:var(--muted);font-size:.85rem}
+.rk{background:var(--surface-2);color:var(--muted)}
+.you{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 1.3rem;border-radius:20px;border:2px dashed var(--brand);background:var(--surface)}
+.note{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+
+.why-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:1rem}
+.why-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:1.3rem;display:grid;gap:.5rem;align-content:start}
+.why-card svg{width:52px;height:52px}
+.why-card h3{font-size:1.2rem;font-weight:800}
+.why-card p{color:var(--muted)}
+.facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:1rem}
+.fact{background:var(--surface-2);border-radius:22px;padding:1.3rem}
+.fact b{display:block;font-size:2.4rem;font-weight:800;color:var(--brand);line-height:1.05;font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:.4rem}
+.steps{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.6rem}
+.steps li{display:flex;gap:.8rem;align-items:flex-start;background:var(--surface);border-radius:18px;padding:.9rem 1.1rem;box-shadow:var(--shadow)}
+.steps svg{width:1.5rem;height:1.5rem;color:var(--brand);margin-top:.1rem}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.95rem}
+.split{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.prose p{color:var(--muted);margin-top:.7rem;max-width:38rem}
+
+footer{margin-top:2.5rem;position:relative}
+footer svg.hills{display:block;width:100%;height:130px}
+.foot-in{background:var(--hill-b);padding-block:1rem 1.4rem;font-size:.9rem;color:var(--fg)}
+.foot-in .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);max-width:min(92vw,420px);background:var(--fg);color:var(--bg);padding:.8rem 1.2rem;border-radius:14px;font-weight:700;box-shadow:var(--shadow);transition:transform .25s;z-index:40;pointer-events:none;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+/* ===== animated icons + sorting game ===== */
+:root{--sky-a:#d4ecfb;--sky-b:#eaf6dc;--bad:#c0392b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sky-a:#14283a;--sky-b:#183222;--bad:#ff8f7e}}
+:root[data-theme="dark"]{--sky-a:#14283a;--sky-b:#183222;--bad:#ff8f7e}
+
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes swayR{0%,100%{transform:scaleX(-1) rotate(-4deg)}50%{transform:scaleX(-1) rotate(5deg)}}
+@keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes nudge{0%,22%,100%{transform:rotate(0)}5%{transform:rotate(-14deg)}10%{transform:rotate(12deg)}15%{transform:rotate(-8deg)}20%{transform:rotate(5deg)}}
+@keyframes hopIdle{0%,30%,100%{transform:translateY(0)}12%{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes coinFlip{0%,70%{transform:perspective(220px) rotateY(0)}92%,100%{transform:perspective(220px) rotateY(360deg)}}
+@keyframes chipPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes twinkleOp{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes starPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(14deg)}}
+@keyframes nudgeX{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes nudgeL{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(3px)}}
+@keyframes pulseS{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes drift{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes drip{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06,.95)}}
+@keyframes grow{0%,100%{transform:scale(.88)}50%{transform:scale(1.05)}}
+@keyframes shine{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(240,180,41,.55)}50%{box-shadow:0 0 0 7px rgba(240,180,41,0)}}
+@keyframes itemFloat{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(var(--r,0deg)) translateY(-4px)}}
+@keyframes binOk{0%,100%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.94,1.08)}}
+@keyframes binBad{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes plusUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.4)}}
+@keyframes confFall{to{transform:translateY(560px) rotate(540deg);opacity:.2}}
+@keyframes badge{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes ring{to{transform:rotate(360deg)}}
+
+.logo-anim{transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite}
+.nav .ico{transition:transform .2s}
+.nav > :nth-child(1) .ico{animation:hopIdle 3.6s ease-in-out infinite}
+.nav > :nth-child(2) .ico{animation:nudge 5s ease-in-out .5s infinite}
+.nav > :nth-child(3) .ico{animation:nudge 5s ease-in-out 2.6s infinite}
+.nav > :nth-child(4) .ico{animation:heartBeat 1.8s ease-in-out infinite}
+.nav > :nth-child(5) .ico{animation:sway 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.nav > :hover .ico{animation:wiggle .6s}
+.coin{animation:coinFlip 5.5s ease-in-out infinite}
+.chip.pulse{animation:chipPulse .6s}
+.trophy{overflow:visible;transform-origin:50% 90%;animation:nudge 4.5s ease-in-out infinite}
+.spk{transform-box:fill-box;transform-origin:center;animation:twinkle 2s ease-in-out infinite}
+.spk.s2{animation-delay:.7s}.spk.s3{animation-delay:1.3s}
+.points .lbl svg{animation:sway 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.lvl svg{animation:starPulse 2.4s ease-in-out infinite}
+.sec-h svg{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.eyes{transform-origin:180px 128px;animation:blink 5s infinite}
+.lf-l{transform-origin:180px 224px;animation:sway 3.2s ease-in-out infinite}
+.lf-r{transform-origin:180px 224px;animation:sway 3.2s ease-in-out -1.6s infinite}
+.twinkle{animation:twinkleOp 2.2s ease-in-out infinite}
+.deco.l{transform-origin:0 100%;animation:sway 7s ease-in-out infinite}
+.deco.r{animation:swayR 8s ease-in-out infinite}
+.hop{transform-box:fill-box;transform-origin:center bottom;animation:hop 2.4s ease-in-out infinite}
+.hop.h2{animation-delay:.25s}.hop.h3{animation-delay:.5s}
+.lf-l2{transform-origin:56px 76px;animation:sway 3s ease-in-out infinite}
+.lf-r2{transform-origin:56px 76px;animation:sway 3s ease-in-out -1.5s infinite}
+.qm{transform-box:fill-box;transform-origin:center;animation:bobY 2.4s ease-in-out infinite}
+.qm.q2{animation-delay:-1.2s}
+.clock .hand{transform-origin:12px 12px;animation:spin 4s linear infinite}
+.clock .hand2{transform-origin:12px 12px;animation:spin 48s linear infinite}
+.meta span:nth-child(2) .ico{animation:sway 3s ease-in-out infinite;transform-origin:50% 100%}
+.btn svg{animation:nudgeX 1.8s ease-in-out infinite}
+.btn.ghost svg{animation:pulseS 2.2s ease-in-out infinite}
+.more svg{animation:nudgeX 1.8s ease-in-out infinite}
+.why-air path{animation:drift 3s ease-in-out infinite alternate}
+.why-air path:nth-of-type(2){animation-delay:-1.5s}
+.why-water path:first-of-type{transform-origin:26px 40px;animation:drip 2.6s ease-in-out infinite}
+.why-food path:nth-of-type(2){transform-origin:26px 40px;animation:grow 3s ease-in-out infinite}
+.why-sun path{transform-origin:26px 26px;animation:spin 14s linear infinite}
+.why-sun circle:nth-of-type(2){transform-origin:26px 26px;animation:badge 2.4s ease-in-out infinite}
+.why-teaser svg.big{animation:bobY 3s ease-in-out infinite}
+.steps li:hover svg{animation:pop .4s}
+.medal{position:relative;overflow:hidden}
+.medal::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-130%);animation:shine 3.2s ease-in-out infinite}
+.medal.g2::after{animation-delay:.5s}.medal.g3::after{animation-delay:1s}
+.medal.g1{animation:glow 2.4s ease-in-out infinite}
+
+/* sorting game */
+.game-h,.hud,.msg{max-width:860px;margin-inline:auto}
+.back{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;color:var(--brand);text-decoration:none;margin-bottom:.6rem}
+.back svg{width:1.1em;height:1.1em;animation:nudgeL 1.8s ease-in-out infinite}
+.hud{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;margin-bottom:.6rem}
+.hud-i{display:flex;align-items:center;gap:.5rem;padding:.45rem .9rem;background:var(--surface);border-radius:999px;box-shadow:var(--shadow);font-weight:700}
+.hud-i svg{width:1.3em;height:1.3em;color:var(--brand)}
+.hud-i.err svg{color:var(--bad)}
+.hud-i.err.shake svg{animation:wiggle .5s}
+.msg{min-height:1.7em;margin-bottom:.6rem;font-weight:700;color:var(--muted)}
+.msg.ok{color:var(--brand)}
+.msg.bad{color:var(--bad)}
+.arena{position:relative;max-width:860px;margin-inline:auto;border-radius:28px;overflow:hidden;background:linear-gradient(var(--sky-a),var(--sky-b));box-shadow:var(--shadow);user-select:none;-webkit-user-select:none}
+.junk{position:relative;z-index:3;width:100%}
+.junk-item{position:absolute;width:var(--isz,64px);height:var(--isz,64px);padding:0;border:0;background:transparent;cursor:grab;touch-action:none;z-index:1}
+.junk-item svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.22));animation:itemFloat 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+.junk-item.drag{cursor:grabbing;z-index:10}
+.junk-item.drag svg{animation:none}
+.junk-item.sel::before{content:"";position:absolute;inset:-6px;border:3px dashed var(--brand);border-radius:50%;animation:ring 6s linear infinite}
+.junk-item.snap{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.junk-item.fly{transition:transform .38s ease-in,opacity .38s ease-in;pointer-events:none}
+.junk-item.oops svg{animation:wiggle .5s}
+.bins{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:1.4rem .8rem .9rem;background:var(--hill-b);border-radius:36px 36px 0 0 / 28px 28px 0 0}
+.bin{display:flex;flex-direction:column;align-items:center;gap:.1rem;border:0;background:transparent;padding:0;cursor:pointer;color:var(--fg);min-width:0}
+.bin svg{width:min(100%,150px);height:auto;display:block;transition:transform .2s;overflow:visible}
+.bin .lid{transform-origin:18px 36px;transition:transform .25s}
+.bin .badge{transform-origin:70px 90px;animation:badge 2.6s ease-in-out infinite}
+.bin:nth-child(2) .badge{animation-delay:-.9s}
+.bin:nth-child(3) .badge{animation-delay:-1.8s}
+.bin.hot svg{transform:scale(1.07)}
+.bin.hot .lid,.bin:focus-visible .lid{transform:rotate(-26deg)}
+.bin-name{font-weight:800;font-size:1.05rem}
+.bin small{font-size:.78rem;text-align:center;line-height:1.2;opacity:.85}
+.bin.ok svg{animation:binOk .5s}
+.bin.bad svg{animation:binBad .45s}
+.arena.armed .bin svg{animation:bobY 1s ease-in-out infinite}
+.plus{position:absolute;z-index:15;font-weight:800;font-size:1.5rem;color:var(--brand);pointer-events:none;animation:plusUp .8s ease-out forwards}
+.ovl{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;overflow:hidden;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(3px)}
+.ovl[hidden]{display:none}
+.ovl-card{position:relative;width:min(100%,420px);background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:1.4rem;text-align:center;display:grid;gap:.8rem;justify-items:center}
+.ovl-card h2{font-size:1.7rem;font-weight:800;color:var(--brand)}
+.ovl-card p{color:var(--muted)}
+.rules{display:grid;gap:.6rem;text-align:left;margin:0;padding:0;list-style:none;width:100%}
+.rules li{display:flex;gap:.7rem;align-items:center}
+.rules svg{width:2.6rem;height:2.6rem;flex:none;animation:bobY 2.6s ease-in-out infinite}
+.rules li:nth-child(2) svg{animation-delay:-.9s}
+.rules li:nth-child(3) svg{animation-delay:-1.8s}
+.stars{display:flex;gap:.3rem}
+.stars svg{width:2.8rem;height:2.8rem;color:var(--line)}
+.stars svg.on{color:var(--gold);animation:pop .5s both;animation-delay:var(--d,0s)}
+.reward{display:flex;align-items:center;gap:.6rem;font-size:1.8rem;font-weight:800;color:var(--brand)}
+.reward svg{width:2.6rem;height:2.6rem}
+.ovl-card .cta{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.conf{position:absolute;top:-16px;left:var(--x);width:12px;height:16px;background:var(--c);border-radius:0 100% 0 100%;animation:confFall var(--t) ease-in forwards;pointer-events:none}
+@media (max-width:420px){.bin small{font-size:.7rem}.bin-name{font-size:.95rem}}
+
+/* forest game */
+@keyframes fxFall{0%{opacity:0;transform:translate(var(--dx,0),-90px)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),0)}}
+@keyframes canTilt{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-28deg)}}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes cloudMove{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@keyframes crownSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.forest{background:linear-gradient(var(--sky-a),var(--sky-b))}
+.f-scene{position:relative;height:clamp(250px,56vw,370px)}
+.f-scene svg.tree{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f-sun{transform-origin:250px 50px;animation:sunSpin 30s linear infinite}
+.f-cloud{animation:cloudMove 7s ease-in-out infinite alternate}
+.f-cloud.c2{animation-duration:9s;animation-delay:-3s}
+.f-crown{transform-origin:150px 250px;animation:crownSway 5s ease-in-out infinite}
+.f-ground{position:absolute;left:-10%;right:-10%;bottom:0;height:19%;background:var(--hill-b);border-radius:50% 50% 0 0 / 100% 100% 0 0}
+.f-scene svg.tree{z-index:1}
+.f-soil{transition:fill .5s}
+.f-scene.wet .f-soil{fill:#4f3622}
+.f-fx{position:absolute;left:50%;bottom:22%;width:0;height:0;pointer-events:none}
+.fx{position:absolute;opacity:0;animation:fxFall var(--t,1s) ease-in var(--dl,0s) forwards}
+.fx.drop{width:9px;height:13px;background:#4aa3e8;border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+.fx.gran{width:8px;height:8px;background:#e8c15a;border-radius:50%;box-shadow:inset -2px -2px 0 #b8863f}
+.fx.spark{width:10px;height:10px;background:#f0b429;transform:rotate(45deg);border-radius:2px}
+.f-float{position:absolute;left:50%;top:38%;z-index:5;font-weight:800;font-size:1.6rem;color:var(--brand);pointer-events:none;animation:plusUp 1.1s ease-out forwards;white-space:nowrap}
+.f-acts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:1.1rem .9rem 1rem;background:var(--hill-b);border-radius:36px 36px 0 0 / 28px 28px 0 0}
+.act{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:20px;border:2px solid transparent;background:var(--surface);cursor:pointer;text-align:left;box-shadow:var(--shadow);min-width:0;color:var(--fg)}
+.act:hover:not(:disabled){border-color:var(--brand-2)}
+.act:disabled{cursor:not-allowed}
+.act .ic{width:54px;height:54px;flex:none;animation:bobY 3s ease-in-out infinite}
+.act.fert .ic{animation-delay:-1.4s}
+.act:hover:not(:disabled) .ic{animation:wiggle .6s}
+.act .t{flex:1;min-width:0;display:grid}
+.act b{font-weight:800}
+.act small{color:var(--muted);font-size:.85rem}
+.act .ck{width:2.2rem;height:2.2rem;flex:none;border-radius:50%;border:2px solid var(--brand);display:grid;place-items:center;color:transparent}
+.act .ck svg{width:1.1rem;height:1.1rem}
+.act[aria-pressed="true"]{background:var(--surface-2)}
+.act[aria-pressed="true"] .ck{background:var(--brand);color:var(--brand-fg)}
+.act[aria-pressed="true"] .ck svg{animation:pop .45s}
+.act[aria-pressed="false"]:disabled{opacity:.55}
+.f-acts.pour .act.water .ic{animation:canTilt 1s ease-in-out}
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;max-width:860px;margin:1rem auto 0;padding:0}
+.day{display:grid;justify-items:center;gap:.25rem;padding:.6rem .15rem;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);font-weight:700;font-size:.8rem;min-width:0}
+.day .dot{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-variant-numeric:tabular-nums}
+.day .dot svg{width:1rem;height:1rem}
+.day small{color:var(--muted);font-weight:500;font-size:.72rem}
+.day.done .dot{background:var(--brand);color:var(--brand-fg)}
+.day.done .dot svg{animation:pop .4s}
+.day.missed .dot{background:var(--bad);color:#fff}
+.day.today{outline:3px solid var(--brand-2);outline-offset:-1px}
+.f-info{max-width:860px;margin:1rem auto 0;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.f-rules{margin:0;padding:1rem 1.2rem;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);max-width:860px;margin:1rem auto 0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem}
+.f-rules b{color:var(--fg)}
+@media (max-width:520px){
+  .f-acts{gap:.5rem;padding-inline:.6rem}
+  .act{flex-direction:column;text-align:center;padding:.7rem .5rem;gap:.4rem}
+  .act .t{justify-items:center}
+}
+
+/* telegram app shell, donations, limits */
+@keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+.demo-bar{padding:.5rem max(16px,env(safe-area-inset-left,0px));background:var(--gold-soft);color:var(--fg);text-align:center;font-weight:700;font-size:.9rem}
+.lim{margin:0;color:var(--bad);font-weight:700}
+.lim[hidden]{display:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.light{background:var(--brand-fg);color:var(--brand);border-color:var(--brand-fg);margin-top:.9rem}
+.today{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem;padding:.5rem .8rem;border-radius:14px;background:var(--surface-2);font-size:.9rem;color:var(--muted)}
+.today b{color:var(--fg)}
+.split-d{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.don-card{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+.don-bal{display:flex;gap:.9rem;align-items:center}
+.don-bal svg{width:3.4rem;height:3.4rem;flex:none}
+.don-bal small{color:var(--muted);display:block}
+.don-bal b{font-size:2rem;line-height:1.1;display:block}
+.don-bal .usd{color:var(--muted);font-size:.95rem}
+.don-l{font-weight:700}
+.don-field{display:flex;align-items:center;gap:.6rem;padding:.2rem 1rem;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
+.don-field:focus-within{border-color:var(--brand)}
+.don-field input{flex:1;width:100%;min-width:0;border:0;background:transparent;color:var(--fg);font:inherit;font-size:1.6rem;font-weight:800;padding:.5rem 0;outline:none;-moz-appearance:textfield}
+.don-field input::-webkit-outer-spin-button,.don-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.don-field span{font-weight:800;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{border:2px solid var(--line);background:var(--surface);padding:.4rem 1rem;border-radius:999px;font-weight:700;cursor:pointer;color:var(--fg)}
+.chips button:hover:not(:disabled){border-color:var(--brand-2)}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.don-eq{font-size:1.6rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.don-err{margin:0;min-height:1.3em;color:var(--bad);font-weight:700}
+.don-ask{padding:1rem;border-radius:18px;background:var(--surface-2);display:grid;gap:.7rem}
+.don-ask p{margin:0;font-weight:700}
+.don-ask .cta{display:flex;flex-wrap:wrap;gap:.6rem}
+.don-ask[hidden],.don-ok[hidden]{display:none}
+.don-ok{display:flex;gap:.8rem;align-items:center;padding:1rem;border-radius:18px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));font-weight:700}
+.don-ok svg{width:2.8rem;height:2.8rem;flex:none;color:#e5484d;animation:heartBeat 1s ease-in-out 4}
+.don-total{color:var(--muted);margin:.5rem 0 0}
+@media (max-width:759px){
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;order:0;width:auto;border-radius:20px 20px 0 0;padding:.35rem max(8px,env(safe-area-inset-left,0px)) calc(.35rem + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px));gap:0;background:var(--surface);box-shadow:0 -4px 18px rgba(0,0,0,.14);overflow:visible}
+  .nav a,.nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:.15rem;padding:.4rem .15rem;font-size:.72rem;border-radius:12px}
+  .nav .ico{width:1.5em;height:1.5em}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:.5rem .3rem;font-size:.88rem}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+
+.row.me{outline:2px solid var(--brand-2);outline-offset:-2px}
+.row-empty{padding:1.2rem;text-align:center;color:var(--muted);list-style:none}
+
+/* quiz */
+.quiz{position:relative;max-width:860px;margin-inline:auto;border-radius:28px;background:linear-gradient(var(--sky-a),var(--sky-b));box-shadow:var(--shadow);padding:1.2rem;overflow:hidden;min-height:440px}
+.q-top{display:flex;align-items:center;gap:.8rem}
+.q-badge{width:3rem;height:3rem;flex:none;border-radius:50%;background:var(--gold);color:#3b2a00;display:grid;place-items:center;font-weight:800;font-size:1.6rem;animation:bobY 2.4s ease-in-out infinite}
+.q-bar{flex:1;height:12px;border-radius:99px;background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}
+.q-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform-origin:left;transition:background .3s}
+.q-bar.low i{background:var(--bad)}
+.q-sec{min-width:2.6rem;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.q-text{font-size:clamp(1.25rem,3.2vw,1.75rem);font-weight:800;margin:1.1rem 0;text-wrap:balance;line-height:1.2}
+.q-opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.q-opt{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;border-radius:18px;border:2px solid transparent;background:var(--surface);box-shadow:var(--shadow);text-align:left;font-weight:700;cursor:pointer;color:var(--fg);min-width:0}
+.q-opt .l{width:2rem;height:2rem;flex:none;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:800;color:var(--brand)}
+.q-opt:hover:not(:disabled){border-color:var(--brand-2)}
+.q-opt:disabled{cursor:default}
+.q-opt.right{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 15%,var(--surface));animation:binOk .5s}
+.q-opt.right .l{background:var(--brand);color:var(--brand-fg)}
+.q-opt.wrong{border-color:var(--bad);animation:binBad .45s}
+.q-opt.wrong .l{background:var(--bad);color:#fff}
+.q-fb{margin-top:1rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--surface);display:grid;gap:.2rem}
+.q-fb[hidden]{display:none}
+.q-fb b.ok{color:var(--brand)}.q-fb b.no{color:var(--bad)}
+.q-fb span{color:var(--muted)}
+.q-next{margin-top:.8rem;display:flex;justify-content:flex-end}
+.q-next[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:420px){
+  .game{grid-template-columns:92px 1fr;gap:.8rem}.game .art{width:92px}
+  .points .big{font-size:2rem}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="coinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#e8a317"/></linearGradient>
+  </defs>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.4" fill="#fff"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 21 3c0 11-6 17-16 17z" fill="currentColor"/><path d="M5 19c3-6 7-9 11-11" fill="none" stroke="var(--surface,#fff)" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.500 9.400l6.600-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="6.500" width="20" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v4M6 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.500" cy="11" r="1.200" fill="currentColor"/><circle cx="18" cy="13.500" r="1.200" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4.500" height="9" rx="1" fill="currentColor"/><rect x="9.800" y="7" width="4.500" height="14" rx="1" fill="currentColor"/><rect x="16.500" y="3" width="4.500" height="18" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="14" r="1.200" fill="currentColor"/><circle cx="12" cy="14" r="1.200" fill="currentColor"/><circle cx="16" cy="14" r="1.200" fill="currentColor"/><circle cx="8" cy="18" r="1.200" fill="currentColor"/><circle cx="12" cy="18" r="1.200" fill="currentColor"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="url(#coinG)" stroke="#c98a10" stroke-width="2"/><circle cx="24" cy="24" r="16.500" fill="none" stroke="#c98a10" stroke-width="1.500" opacity=".6"/><path d="M15 31c0-9 5-14 18-15 0 9-5 15-18 15z" fill="#4f9d3a"/><path d="M16 30c4-5 8-8 13-10" stroke="#fff4c8" stroke-width="1.500" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="g-bottle" viewBox="0 0 64 64"><path d="M27 8h10v10c0 5 9 8 9 16v21a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V34c0-8 9-11 9-16z" fill="#3e9b5a"/><rect x="26" y="3" width="12" height="7" rx="2" fill="#2a7a43"/><rect x="21" y="36" width="22" height="14" rx="2" fill="#eaf6ea"/><path d="M25 22v9" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="g-brown" viewBox="0 0 64 64"><path d="M27 8h10v10c0 5 9 8 9 16v21a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V34c0-8 9-11 9-16z" fill="#a4632a"/><rect x="26" y="3" width="12" height="7" rx="2" fill="#6b3d16"/><rect x="21" y="36" width="22" height="14" rx="2" fill="#f6ead2"/><path d="M25 22v9" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="g-jar" viewBox="0 0 64 64"><rect x="15" y="5" width="34" height="11" rx="3" fill="#d9a441"/><path d="M17 16h30v6c5 3 5 7 5 12v19a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7V34c0-5 0-9 5-12z" fill="#a9dcef"/><rect x="19" y="32" width="26" height="15" rx="2" fill="#fff" opacity=".85"/><path d="M18 28v22" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="g-vial" viewBox="0 0 64 64"><rect x="24" y="4" width="16" height="9" rx="2.500" fill="#4b5563"/><path d="M26 13h12v6c7 2 10 6 10 13v20a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V32c0-7 3-11 10-13z" fill="#6fa8e0"/><rect x="21" y="34" width="22" height="13" rx="2" fill="#f4f8fc"/><path d="M21 26v6" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="p-pet" viewBox="0 0 64 64"><rect x="25" y="3" width="14" height="7" rx="2" fill="#2f80c4"/><path d="M26 10h12v8c3 3 9 6 9 14v22a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6V32c0-8 6-11 9-14z" fill="#c7e9fb" stroke="#8ec9ec" stroke-width="1.500"/><rect x="17" y="31" width="30" height="14" fill="#2f80c4"/><path d="M17 38c5-3 8 3 13 0s8 3 13 0 3-1 4 0" stroke="#fff" stroke-opacity=".65" stroke-width="2" fill="none"/></symbol>
+  <symbol id="p-cup" viewBox="0 0 64 64"><path d="M14 18h36l-5 38a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3z" fill="#fff" stroke="#d3dae1" stroke-width="2"/><rect x="11" y="12" width="42" height="7" rx="3.500" fill="#c9d1d8"/><path d="M16 30h32l-1.500 10h-29z" fill="#ff7aa2"/><circle cx="32" cy="35" r="3" fill="#fff" opacity=".8"/></symbol>
+  <symbol id="p-bag" viewBox="0 0 64 64"><path d="M22 22c0-11 4-16 10-16s10 5 10 16" fill="none" stroke="#b9c6d0" stroke-width="3" stroke-linecap="round"/><path d="M14 20h36l4 37a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#e8f1f8" stroke="#b9c6d0" stroke-width="2"/><path d="M20 30l4 20M32 28v24M44 30l-4 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="p-box" viewBox="0 0 64 64"><path d="M9 28h46l-4 24a5 5 0 0 1-5 4H18a5 5 0 0 1-5-4z" fill="#f2b632"/><rect x="6" y="19" width="52" height="11" rx="4" fill="#e09a10"/><rect x="14" y="38" width="36" height="3.500" rx="1.750" fill="#fff" opacity=".55"/><rect x="26" y="14" width="12" height="6" rx="3" fill="#c97f08"/></symbol>
+  <symbol id="b-apple" viewBox="0 0 64 64"><path d="M32 16c0-5 2-9 6-11" stroke="#6b4a33" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 10c4-3 8-2 11 0-3 4-8 4-11 0z" fill="#4fae3c"/><path d="M17 27c0-9 6-14 15-12 9-2 15 3 15 12-4-2-9-2-15 0-6-2-11-2-15 0z" fill="#e04848"/><path d="M17 38c4 2 9 2 15 0 6 2 11 2 15 0 0 9-6 15-15 13-9 2-15-4-15-13z" fill="#e04848"/><path d="M20 28c4-2 8-2 12 0 4-2 8-2 12 0l-3 10c-3 1-6 1-9-1-3 2-6 2-9 1z" fill="#f7ecc0"/><ellipse cx="29" cy="33" rx="1.800" ry="3" fill="#6b3d1e"/><ellipse cx="35" cy="33" rx="1.800" ry="3" fill="#6b3d1e"/></symbol>
+  <symbol id="b-banana" viewBox="0 0 64 64"><path d="M9 40c3-15 18-26 40-28 4 0 5 3 2 6-14 3-24 12-26 26-1 5-4 9-8 9-6 0-9-6-8-13z" fill="#f4d03f"/><path d="M16 44c4-11 14-19 29-23" stroke="#d9ae1c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 11l5-4" stroke="#6b4a33" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="51" r="3.500" fill="#6b4a33"/><circle cx="26" cy="30" r="1.500" fill="#8a6a2a"/><circle cx="32" cy="38" r="1.500" fill="#8a6a2a"/></symbol>
+  <symbol id="b-egg" viewBox="0 0 64 64"><path d="M14 33c0-14 8-26 18-26s18 12 18 26l-6-4-6 6-6-6-6 6-6-6z" fill="#fbf3e2" stroke="#d9cdb3" stroke-width="2"/><path d="M16 42l6 5 6-6 6 6 6-6 6 5c-1 8-6 14-12 14S17 50 16 42z" fill="#f6ebd2" stroke="#d9cdb3" stroke-width="2"/></symbol>
+  <symbol id="b-bread" viewBox="0 0 64 64"><path d="M10 30c0-10 10-17 22-17s22 7 22 17c0 4-2 6-4 7v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V37c-2-1-4-3-4-7z" fill="#d9a05a"/><path d="M17 31c0-7 7-12 15-12s15 5 15 12v21H17z" fill="#f6dca0"/><circle cx="26" cy="36" r="1.500" fill="#d9a05a"/><circle cx="36" cy="30" r="1.500" fill="#d9a05a"/><circle cx="40" cy="42" r="1.500" fill="#d9a05a"/></symbol>
+</svg>
+
+<script>
+/*
+ * ЭкоМир: общие правила игры.
+ * Один и тот же файл работает на сервере (Node.js) и в браузере (демо-режим),
+ * поэтому лимиты, награды и курс обмена настраиваются только здесь.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Rules = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var CONFIG = {
+    RATE: 300,                 // 300 ЭКО = 1 доллар
+    MIN_DONATION: 300,         // минимальное пожертвование, ЭКО
+    DAILY_CAP: 500,            // максимум ЭКО в день со всех игр вместе (недельный бонус леса не считается)
+    GAME_CAP: { sort: 250, quiz: 150, forest: 30 }, // максимум ЭКО в день по каждой игре
+    SORT: { MAX: 50, MIN: 20, PER_ERROR: 5, MIN_SECONDS: 12 },
+    QUIZ: { COUNT: 6, PER_CORRECT: 5, MIN_SECONDS: 8 },
+    FOREST: { DAYS: 7, PER_DAY: 30, BONUS: 500 },
+    TOKEN_TTL_SEC: 3600,       // сколько живёт «билет» на игру
+    MAX_TOKENS: 6,
+    TZ_OFFSET_HOURS: 5,        // «день» сбрасывается в полночь по этому часовому поясу (UTC+5)
+    LEVELS: [
+      { at: 0, name: 'Росток' },
+      { at: 500, name: 'Помощник' },
+      { at: 1000, name: 'Эко-герой' },
+      { at: 1500, name: 'Страж леса' },
+      { at: 3000, name: 'Хранитель' },
+      { at: 6000, name: 'Защитник планеты' },
+      { at: 10000, name: 'Легенда природы' }
+    ]
+  };
+
+  var DAY_MS = 864e5;
+  var GAMES = ['sort', 'quiz'];
+
+  function int(v, min, max) {
+    v = Math.floor(Number(v));
+    if (!isFinite(v)) v = min;
+    return Math.max(min, Math.min(max, v));
+  }
+  function dayKey(now) {
+    return new Date(now + CONFIG.TZ_OFFSET_HOURS * 3600e3).toISOString().slice(0, 10);
+  }
+  function dayDiff(a, b) {
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / DAY_MS);
+  }
+  function genToken() {
+    var s = '';
+    for (var i = 0; i < 24; i++) s += Math.floor(Math.random() * 36).toString(36);
+    return s;
+  }
+  function cents(points) { return Math.floor(points * 100 / CONFIG.RATE); }
+  function usd(c) { return '$' + (c / 100).toFixed(2).replace('.', ','); }
+  function levelOf(earned) {
+    var idx = 0;
+    for (var i = 0; i < CONFIG.LEVELS.length; i++) if (earned >= CONFIG.LEVELS[i].at) idx = i;
+    return idx;
+  }
+
+  function newUser(id, name, now) {
+    return {
+      id: String(id), name: name || 'Игрок', username: '', created: now, seen: now,
+      balance: 0, earned: 0, events: [],
+      dayKey: '', dayTotal: 0, dayGames: { sort: 0, quiz: 0, forest: 0 },
+      tokens: {}, forest: null
+    };
+  }
+
+  function ensureDay(u, now) {
+    var k = dayKey(now);
+    if (u.dayKey !== k) {
+      u.dayKey = k; u.dayTotal = 0; u.dayGames = { sort: 0, quiz: 0, forest: 0 };
+    }
+  }
+  function remaining(u, game, now) {
+    ensureDay(u, now);
+    var perGame = CONFIG.GAME_CAP[game] - (u.dayGames[game] || 0);
+    var overall = CONFIG.DAILY_CAP - u.dayTotal;
+    return Math.max(0, Math.min(perGame, overall));
+  }
+  // exempt = true для недельного бонуса: он не входит в дневной лимит
+  function grant(u, game, amount, now, exempt) {
+    amount = Math.max(0, Math.floor(amount));
+    var g = exempt ? amount : Math.min(amount, remaining(u, game, now));
+    if (g > 0) {
+      u.balance += g; u.earned += g;
+      if (!exempt) { u.dayTotal += g; u.dayGames[game] = (u.dayGames[game] || 0) + g; }
+      u.events.push({ t: now, p: g, g: game });
+      var cutoff = now - 31 * DAY_MS;
+      if (u.events.length > 1 && u.events[0].t < cutoff) {
+        u.events = u.events.filter(function (e) { return e.t >= cutoff; });
+      }
+    }
+    return g;
+  }
+  function userPoints(u, period, now) {
+    if (period === 'week' || period === 'month') {
+      var from = now - (period === 'week' ? 7 : 30) * DAY_MS, s = 0;
+      for (var i = 0; i < u.events.length; i++) if (u.events[i].t >= from) s += u.events[i].p;
+      return s;
+    }
+    return u.earned;
+  }
+
+  /* ---------- Мини-игры «Сортировка» и «Эко-викторина» ---------- */
+  function startGame(u, game, now) {
+    if (GAMES.indexOf(game) < 0) return { ok: false, error: 'bad_game' };
+    if (remaining(u, game, now) <= 0) return { ok: false, error: 'limit' };
+    var ids = Object.keys(u.tokens);
+    ids.forEach(function (id) {
+      if (now - u.tokens[id].t > CONFIG.TOKEN_TTL_SEC * 1000) delete u.tokens[id];
+    });
+    ids = Object.keys(u.tokens).sort(function (a, b) { return u.tokens[a].t - u.tokens[b].t; });
+    while (ids.length >= CONFIG.MAX_TOKENS) delete u.tokens[ids.shift()];
+    var token = api.genToken();
+    u.tokens[token] = { game: game, t: now };
+    return { ok: true, token: token };
+  }
+
+  function finishGame(u, game, token, result, now, opts) {
+    var t = u.tokens[token];
+    if (!t || t.game !== game) return { ok: false, error: 'bad_token' };
+    delete u.tokens[token];
+    var age = (now - t.t) / 1000;
+    if (age > CONFIG.TOKEN_TTL_SEC) return { ok: false, error: 'expired' };
+    var cfg = game === 'sort' ? CONFIG.SORT : CONFIG.QUIZ;
+    if (!(opts && opts.skipTiming) && age < cfg.MIN_SECONDS) return { ok: false, error: 'too_fast' };
+    result = result || {};
+    var requested;
+    if (game === 'sort') {
+      var errors = int(result.errors, 0, 99);
+      requested = Math.max(CONFIG.SORT.MIN, CONFIG.SORT.MAX - CONFIG.SORT.PER_ERROR * errors);
+    } else {
+      requested = int(result.correct, 0, CONFIG.QUIZ.COUNT) * CONFIG.QUIZ.PER_CORRECT;
+    }
+    var granted = grant(u, game, requested, now, false);
+    return { ok: true, requested: requested, granted: granted, limited: granted < requested };
+  }
+
+  /* ---------- «Посади лес» ---------- */
+  function cared(d) { return !!(d.w && d.f); }
+  function forestView(u, now) {
+    var f = u.forest, D = CONFIG.FOREST.DAYS;
+    if (!f) return { started: false, cur: 1, total: D, days: [], failed: false, bonus: false, over: false, growth: 0, earned: 0 };
+    var cur = Math.max(1, Math.min(D + 1, dayDiff(f.start, dayKey(now)) + 1));
+    var failed = false;
+    for (var i = 0; i < Math.min(cur - 1, D); i++) if (!cared(f.days[i])) { failed = true; break; }
+    var growth = 0, earned = 0;
+    f.days.forEach(function (d) { growth += (d.w + d.f) / 2; earned += d.g || 0; });
+    if (f.bonus) earned += CONFIG.FOREST.BONUS;
+    return {
+      started: true, cur: cur, total: D, failed: failed, bonus: !!f.bonus, over: !!f.bonus || cur > D,
+      growth: growth, earned: earned,
+      days: f.days.map(function (d) { return { w: d.w, f: d.f, g: d.g || 0 }; })
+    };
+  }
+  function forestPlant(u, now) {
+    var v = forestView(u, now);
+    if (v.started && !v.failed && !v.over) return { ok: false, error: 'in_progress' };
+    var days = [];
+    for (var i = 0; i < CONFIG.FOREST.DAYS; i++) days.push({ w: 0, f: 0, g: 0 });
+    u.forest = { start: dayKey(now), bonus: 0, days: days };
+    return { ok: true };
+  }
+  function forestAct(u, type, now) {
+    if (type !== 'water' && type !== 'fert') return { ok: false, error: 'bad_action' };
+    var v = forestView(u, now);
+    if (!v.started) return { ok: false, error: 'not_started' };
+    if (v.failed || v.over) return { ok: false, error: 'finished' };
+    var f = u.forest, d = f.days[v.cur - 1], k = type === 'water' ? 'w' : 'f';
+    if (d[k]) return { ok: false, error: 'already' };
+    d[k] = 1;
+    var dayGranted = 0, bonusGranted = 0;
+    if (d.w && d.f && !d.g) {
+      dayGranted = grant(u, 'forest', CONFIG.FOREST.PER_DAY, now, false);
+      d.g = dayGranted || 0;
+      if (!dayGranted) d.g = 0;
+    }
+    if (v.cur === CONFIG.FOREST.DAYS && !f.bonus && f.days.every(cared)) {
+      f.bonus = 1;
+      bonusGranted = grant(u, 'forest', CONFIG.FOREST.BONUS, now, true);
+    }
+    return { ok: true, dayGranted: dayGranted, bonusGranted: bonusGranted };
+  }
+
+  /* ---------- Пожертвования ---------- */
+  function donate(u, points, now) {
+    points = Number(points);
+    if (!isFinite(points) || Math.floor(points) !== points || points <= 0) return { ok: false, error: 'invalid' };
+    if (points < CONFIG.MIN_DONATION) return { ok: false, error: 'min' };
+    if (points > u.balance) return { ok: false, error: 'balance' };
+    u.balance -= points;
+    return { ok: true, points: points, cents: cents(points) };
+  }
+
+  function publicState(u, now) {
+    ensureDay(u, now);
+    var games = {};
+    Object.keys(CONFIG.GAME_CAP).forEach(function (g) {
+      games[g] = { earned: u.dayGames[g] || 0, cap: CONFIG.GAME_CAP[g], left: remaining(u, g, now) };
+    });
+    return {
+      user: { id: u.id, name: u.name, balance: u.balance, earned: u.earned, level: levelOf(u.earned) },
+      today: { total: u.dayTotal, cap: CONFIG.DAILY_CAP, games: games },
+      forest: forestView(u, now)
+    };
+  }
+
+  var api = {
+    CONFIG: CONFIG, genToken: genToken, dayKey: dayKey, cents: cents, usd: usd, levelOf: levelOf,
+    newUser: newUser, ensureDay: ensureDay, remaining: remaining, grant: grant, userPoints: userPoints,
+    startGame: startGame, finishGame: finishGame,
+    forestView: forestView, forestPlant: forestPlant, forestAct: forestAct,
+    donate: donate, publicState: publicState
+  };
+  return api;
+});
+
+</script>
+<script>
+/* Связь с сервером. Если сервера нет, работает демо-режим: те же правила, но данные хранятся в браузере. */
+(function(){
+  var R=window.Rules,C=R.CONFIG;
+  var tgw=window.Telegram&&window.Telegram.WebApp;
+  var initData=(tgw&&tgw.initData)||'';
+  var devUser=null;
+  try{var dm=location.search.match(/[?&]devuser=([^&]+)/);if(dm)devUser=decodeURIComponent(dm[1])}catch(e){}
+  var E={mode:'demo',reason:'',state:null,donations:[],community:{points:0,cents:0,donors:0},subs:[]};
+  var DEMO_KEY='ekomir-demo-v1',demo=null;
+
+  E.on=function(fn){E.subs.push(fn)};
+  function emit(){E.subs.forEach(function(f){try{f(E.state)}catch(e){console.error(e)}})}
+  function setState(s){
+    E.state=s;
+    if(s.donations)E.donations=s.donations;
+    if(s.community)E.community=s.community;
+    emit();return s;
+  }
+  function merge(r){return setState(Object.assign({},E.state,r))}
+  function err(code,status){var e=new Error(code);e.code=code;e.status=status;return e}
+
+  E.errText=function(code){
+    return {
+      limit:'Лимит на сегодня исчерпан. Новые баллы будут доступны завтра.',
+      too_fast:'Игра закончилась слишком быстро, результат не засчитан.',
+      bad_token:'Игра устарела. Начни заново.',expired:'Игра устарела. Начни заново.',
+      min:'Минимум для пожертвования: '+C.MIN_DONATION+' ЭКО.',
+      balance:'Не хватает баллов.',invalid:'Введи целое число баллов.',
+      unauthorized:'Открой приложение через Telegram-бота.',
+      rate_limit:'Слишком много запросов. Подожди минуту.',
+      in_progress:'Неделя ещё идёт.',already:'Это уже сделано сегодня.',finished:'Неделя завершена.'
+    }[code]||'Нет связи с сервером. Попробуй ещё раз.';
+  };
+
+  /* ---- сервер ---- */
+  var API_BASE='https://pwtchivomorseygojpiw.supabase.co/functions/v1/ekomir/';
+  function http(method,path,body){
+    var h={'content-type':'application/json'};
+    if(initData)h['x-tg-init-data']=initData;
+    if(devUser)h['x-dev-user']=encodeURIComponent(devUser);
+    return fetch(API_BASE+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok)throw err(j.error||('http_'+r.status),r.status);
+        return j;
+      });
+    });
+  }
+
+  /* ---- демо ---- */
+  function loadDemo(){
+    try{var j=JSON.parse(localStorage.getItem(DEMO_KEY));if(j&&j.u&&j.u.events){demo=j;return}}catch(e){}
+    var u=R.newUser('demo','Вы',Date.now());
+    u.balance=1250;u.earned=1250;
+    demo={u:u,donations:[],seq:0};
+  }
+  function saveDemo(){try{localStorage.setItem(DEMO_KEY,JSON.stringify(demo))}catch(e){}}
+  function demoCommunity(){
+    var p=128400,c=R.cents(p);
+    demo.donations.forEach(function(d){p+=d.points;c+=d.cents});
+    return {points:p,cents:c,donors:213+(demo.donations.length?1:0)};
+  }
+  function demoMe(){
+    return Object.assign(R.publicState(demo.u,Date.now()),{
+      donations:demo.donations.slice(-20).reverse(),community:demoCommunity(),mode:'demo'
+    });
+  }
+  var MOCK=[['Айдана К.',18420,1090,4860],['Данияр М.',16905,1340,4410],['Алина С.',15310,1215,3640],
+    ['Тимур Б.',13880,790,3975],['Мария Л.',12475,730,3120],['Арман Ж.',11260,875,2880],
+    ['София Н.',9940,940,2310],['Ерлан Т.',8715,590,1720],['Ксения В.',7390,655,2540],['Нурсултан А.',6280,510,1970]];
+
+  E.ready=http('GET','api/me').then(function(j){
+    if(!j||!j.user)throw err('no_server');
+    E.mode='server';setState(j);
+  }).catch(function(e){
+    E.mode='demo';E.reason=(e&&e.status===401)?'tg':'demo';
+    loadDemo();setState(demoMe());
+  });
+
+  E.refresh=function(){
+    if(E.mode==='server')return http('GET','api/me').then(setState);
+    return Promise.resolve(setState(demoMe()));
+  };
+  E.startGame=function(game){
+    if(E.mode==='server')return http('POST','api/games/start',{game:game}).then(function(r){merge(r);return {token:r.token}});
+    var r=R.startGame(demo.u,game,Date.now());
+    if(!r.ok)return Promise.reject(err(r.error));
+    saveDemo();setState(demoMe());
+    return Promise.resolve({token:r.token});
+  };
+  E.finishGame=function(game,token,result){
+    if(E.mode==='server')return http('POST','api/games/finish',{game:game,token:token,result:result}).then(function(r){merge(r);return r});
+    var r=R.finishGame(demo.u,game,token,result,Date.now(),{skipTiming:true});
+    if(!r.ok)return Promise.reject(err(r.error));
+    saveDemo();setState(demoMe());
+    return Promise.resolve(r);
+  };
+  E.forestPlant=function(){
+    if(E.mode==='server')return http('POST','api/forest/plant').then(merge);
+    var r=R.forestPlant(demo.u,Date.now());
+    if(!r.ok)return Promise.reject(err(r.error));
+    saveDemo();return Promise.resolve(setState(demoMe()));
+  };
+  E.forestAct=function(type){
+    if(E.mode==='server')return http('POST','api/forest/act',{type:type}).then(function(r){merge(r);return r});
+    var r=R.forestAct(demo.u,type,Date.now());
+    if(!r.ok)return Promise.reject(err(r.error));
+    saveDemo();setState(demoMe());
+    return Promise.resolve(r);
+  };
+  E.rating=function(period){
+    if(E.mode==='server')return http('GET','api/rating?period='+encodeURIComponent(period));
+    var col=period==='week'?2:(period==='month'?3:1),now=Date.now();
+    var rows=MOCK.map(function(m){return {name:m[0],points:m[col],earned:m[1],you:false}});
+    var mine=R.userPoints(demo.u,period,now);
+    if(mine>0)rows.push({name:demo.u.name,points:mine,earned:demo.u.earned,you:true});
+    rows.sort(function(a,b){return b.points-a.points});
+    var idx=-1;rows.forEach(function(r,i){if(r.you)idx=i});
+    var top=rows.slice(0,10).map(function(r,i){return {rank:i+1,name:r.name,points:r.points,level:R.levelOf(r.earned),you:r.you}});
+    return Promise.resolve({rows:top,me:{rank:idx>=0?idx+1:null,points:mine},tenth:rows[9]?rows[9].points:0});
+  };
+  E.donate=function(points){
+    if(E.mode==='server')return http('POST','api/donate',{points:points}).then(function(r){setState(Object.assign({},E.state,r));return r});
+    var r=R.donate(demo.u,points,Date.now());
+    if(!r.ok)return Promise.reject(err(r.error));
+    var d={id:++demo.seq,points:r.points,cents:r.cents,at:Date.now()};
+    demo.donations.push(d);saveDemo();setState(demoMe());
+    return Promise.resolve({donation:d});
+  };
+  // любой вызов ждёт, пока станет известно, есть ли сервер
+  ['refresh','startGame','finishGame','forestPlant','forestAct','rating','donate'].forEach(function(k){
+    var f=E[k];
+    E[k]=function(){var a=arguments;return E.ready.then(function(){return f.apply(E,a)})};
+  });
+  window.EkoApi=E;
+})();
+</script>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#home" aria-label="ЭкоМир, главная">
+      <svg class="logo-anim" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 45C24 31 14 25 5 25c0 13 8 20 19 20z" fill="var(--brand)"/><path d="M24 41C24 26 31 13 45 7c-1 17-9 30-21 34z" fill="var(--brand-2)"/><path d="M24 41c2-10 8-20 17-27" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      ЭКОМИР
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#home" data-nav="home"><svg class="ico"><use href="#i-home"/></svg>Главная</a>
+      <button type="button" data-jump="games"><svg class="ico"><use href="#i-game"/></svg>Игры</button>
+      <a href="#rating" data-nav="rating"><svg class="ico"><use href="#i-trophy"/></svg>Рейтинг</a>
+      <a href="#donate" data-nav="donate"><svg class="ico"><use href="#i-heart"/></svg>Помочь</a>
+      <a href="#why" data-nav="why"><svg class="ico"><use href="#i-leaf"/></svg>О природе</a>
+    </nav>
+    <div class="chip" title="Ваши баллы"><svg class="coin"><use href="#i-coin"/></svg><span class="num"><span data-pts>1 250</span> ЭКО</span></div>
+  </div>
+</header>
+<div class="demo-bar" id="demoBar" hidden></div>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home">
+  <div class="hero-band">
+    <svg class="deco l" viewBox="0 0 130 160" aria-hidden="true"><path d="M10 150C10 90 40 40 110 20c0 60-30 110-100 130z" fill="var(--brand-2)" opacity=".55"/><path d="M10 150c20-40 50-80 90-110" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <svg class="deco r" viewBox="0 0 150 130" aria-hidden="true"><path d="M5 120C20 60 70 20 140 15c-5 55-45 100-135 105z" fill="var(--brand)" opacity=".35"/><path d="M20 105c25-30 60-55 105-72" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <div class="wrap hero">
+      <div>
+        <h1>Играй. Заботься. Меняй мир.</h1>
+        <p class="lead">Играй в экологические мини-игры и собирай баллы. Каждые 300 баллов превращаются в 1 доллар на поддержку природы.</p>
+        <div class="cta">
+          <button class="btn" type="button" data-jump="games"><svg><use href="#i-play"/></svg>Начать играть</button>
+          <button class="btn ghost" type="button" id="howBtn" aria-expanded="false" aria-controls="how"><svg><use href="#i-info"/></svg>Как это работает</button>
+        </div>
+      </div>
+
+      <svg class="earth" viewBox="0 0 360 330" role="img" aria-label="Весёлая планета Земля держит в руках росток">
+        <defs>
+          <linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b0ea"/><stop offset="1" stop-color="#2468b0"/></linearGradient>
+          <clipPath id="gl"><circle cx="180" cy="150" r="122"/></clipPath>
+        </defs>
+        <circle cx="180" cy="150" r="140" fill="#9bd3f5" opacity=".25"/>
+        <circle cx="180" cy="150" r="122" fill="url(#oc)"/>
+        <g clip-path="url(#gl)" fill="#6cc04a">
+          <path d="M90 86c18-24 50-28 66-12 10 10-2 24-14 28-10 4-8 16-22 22-16 6-36-8-30-38z"/>
+          <path d="M198 66c24-14 56-4 70 18 8 12 2 24-10 26-14 2-18 14-32 10-16-5-36-32-28-54z"/>
+          <path d="M244 168c20-6 36 6 36 26 0 16-14 32-32 30-14-2-22-14-20-30 1-10 8-22 16-26z"/>
+          <path d="M72 172c14-8 32-2 38 12 6 14-4 30-18 32-14 2-28-12-26-28 1-8 3-12 6-16z"/>
+        </g>
+        <path class="eyes" d="M138 128q12-17 24 0M198 128q12-17 24 0" fill="none" stroke="#1d3822" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="126" cy="152" rx="12" ry="8" fill="#ff8fa3" opacity=".85"/>
+        <ellipse cx="234" cy="152" rx="12" ry="8" fill="#ff8fa3" opacity=".85"/>
+        <path d="M158 144h44c0 20-10 32-22 32s-22-12-22-32z" fill="#7a1f2d"/>
+        <ellipse cx="180" cy="168" rx="10" ry="5.500" fill="#ff7b8e"/>
+        <path d="M94 196q-26 44 36 70M266 196q26 44-36 70" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+        <path d="M94 196q-26 44 36 70M266 196q26 44-36 70" fill="none" stroke="#d6e2d2" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="180" cy="262" rx="38" ry="20" fill="#6b4a33"/>
+        <ellipse cx="180" cy="256" rx="30" ry="12" fill="#7d5a40"/>
+        <path d="M180 258v-42" stroke="#3f8f33" stroke-width="5" stroke-linecap="round"/>
+        <path class="lf-l" d="M180 224c-26 2-42-10-46-32 24-4 44 8 46 32z" fill="#4fae3c"/>
+        <path class="lf-r" d="M180 224c26 2 42-10 46-32-24-4-44 8-46 32z" fill="#7bcb58"/>
+        <ellipse cx="146" cy="266" rx="28" ry="19" fill="#fff" stroke="#d6e2d2" stroke-width="2" transform="rotate(-18 146 266)"/>
+        <ellipse cx="214" cy="266" rx="28" ry="19" fill="#fff" stroke="#d6e2d2" stroke-width="2" transform="rotate(18 214 266)"/>
+        <path class="twinkle" d="M70 70l16 14M92 52l8 20M290 64l-16 14M270 46l-8 20" stroke="#4fae3c" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <aside class="points" aria-label="Мои баллы">
+        <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v18a12 12 0 0 1-24 0z" fill="#f0b429"/><path d="M20 12h-9v6a9 9 0 0 0 9 9M44 12h9v6a9 9 0 0 1-9 9" fill="none" stroke="#e0a21a" stroke-width="4" stroke-linecap="round"/><path d="M32 38v10" stroke="#e0a21a" stroke-width="5"/><rect x="21" y="48" width="22" height="8" rx="2" fill="#c98a10"/><path d="M26 14v12" stroke="#fff4c8" stroke-width="3" stroke-linecap="round" opacity=".8"/><path class="spk s1" d="M56 6l1.600 4.400L62 12l-4.400 1.600L56 18l-1.600-4.400L50 12l4.400-1.600z" fill="#f0b429"/><path class="spk s2" d="M6 4l1.200 3.300L10.500 8.500 7.200 9.700 6 13 4.800 9.700 1.500 8.500l3.300-1.200z" fill="#f0b429"/><path class="spk s3" d="M60 30l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1z" fill="#fff4c8"/></svg>
+        <div class="lbl"><svg><use href="#i-leaf"/></svg>Мои баллы</div>
+        <div class="big num"><svg class="coin"><use href="#i-coin"/></svg><span><span data-pts>1 250</span> <span style="font-size:.6em">ЭКО</span></span></div>
+        <div class="usd">Это <b data-usd>≈ $4,17</b> на поддержку природы</div>
+        <hr>
+        <div class="lvl"><svg><use href="#i-star"/></svg><span id="lvlName">Уровень 3 — Эко-герой</span></div>
+        <div class="bar" role="progressbar" aria-label="Прогресс до следующего уровня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83" id="bar"><i id="barFill" style="width:83%"></i></div>
+        <div class="bar-lbl num"><span id="lvlNext">До следующего уровня: 250 ЭКО</span><span id="lvlRange">1 250 / 1 500</span></div>
+        <div class="today"><span>Сегодня собрано</span><b class="num"><span id="todayVal">0</span> / <span id="todayCap">500</span> ЭКО</b></div>
+      </aside>
+    </div>
+    <div class="wrap">
+      <div class="how" id="how" hidden>
+        <div><span class="n">1</span><h3>Играй в мини-игры</h3><p>Сортируй мусор, выращивай лес и получай ЭКО-баллы.</p></div>
+        <div><span class="n">2</span><h3>Копи баллы</h3><p>Каждые 300 ЭКО равны 1 доллару. Следи за своим счётом справа.</p></div>
+        <div><span class="n">3</span><h3>Поддерживай природу</h3><p>Накопленные доллары направляются на природоохранные проекты.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" id="games" aria-labelledby="gamesH">
+      <div class="sec-h"><svg><use href="#i-leaf"/></svg><h2 id="gamesH">Выбери игру</h2></div>
+      <div class="games">
+        <article class="game">
+          <span class="art"><svg viewBox="0 0 112 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="112" height="128" fill="#bfe3f4"/><rect y="70" width="112" height="58" fill="#8cc563"/>
+            <circle cx="22" cy="40" r="22" fill="#6fb34f"/><circle cx="92" cy="34" r="20" fill="#7cc15a"/>
+            <g class="hop h1"><rect x="8" y="62" width="28" height="8" rx="2" fill="#3f9a3c"/><path d="M10 70h24l-3 48H13z" fill="#4cb04a"/><circle cx="22" cy="92" r="7" fill="none" stroke="#fff" stroke-width="3"/></g>
+            <g class="hop h2"><rect x="42" y="56" width="28" height="8" rx="2" fill="#1f6fc4"/><path d="M44 64h24l-3 54H47z" fill="#2f88e0"/><circle cx="56" cy="88" r="7" fill="none" stroke="#fff" stroke-width="3"/></g>
+            <g class="hop h3"><rect x="76" y="62" width="28" height="8" rx="2" fill="#d69a12"/><path d="M78 70h24l-3 48H81z" fill="#f2b632"/><circle cx="90" cy="92" r="7" fill="none" stroke="#fff" stroke-width="3"/></g>
+          </svg></span>
+          <div class="g-body">
+            <h3>Сортировка</h3>
+            <p>Раздели мусор правильно и помоги природе!</p>
+            <div class="g-foot">
+              <div class="meta"><span><svg class="ico clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 12V6.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hand2" d="M12 12l3.500 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>5 минут</span><span><svg class="ico"><use href="#i-leaf"/></svg><b>+50 ЭКО</b></span></div>
+              <a class="btn sm" href="#sort">Играть<svg><use href="#i-play"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game">
+          <span class="art"><svg viewBox="0 0 112 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="112" height="128" fill="#cfeaf6"/>
+            <path d="M0 78l16-34 16 34zM22 80l18-40 18 40zM74 80l16-38 16 38z" fill="#4c9a4a"/><path d="M0 86l16-30 16 30zM80 86l14-28 14 28z" fill="#3f8a3f"/>
+            <rect y="84" width="112" height="44" fill="#8cc563"/>
+            <ellipse cx="56" cy="112" rx="40" ry="14" fill="#6b4a33"/><ellipse cx="56" cy="108" rx="32" ry="9" fill="#7d5a40"/>
+            <path d="M56 106V70" stroke="#3f8f33" stroke-width="4" stroke-linecap="round"/>
+            <path class="lf-l2" d="M56 76c-20 2-32-8-35-24 18-3 33 6 35 24z" fill="#4fae3c"/><path class="lf-r2" d="M56 76c20 2 32-8 35-24-18-3-33 6-35 24z" fill="#7bcb58"/>
+          </svg></span>
+          <div class="g-body">
+            <h3>Посади лес</h3>
+            <p>Поливай и удобряй росток всю неделю и вырасти дерево!</p>
+            <div class="g-foot">
+              <div class="meta"><span><svg class="ico clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 12V6.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hand2" d="M12 12l3.500 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>7 дней</span><span><svg class="ico"><use href="#i-leaf"/></svg><b>до +710 ЭКО</b></span></div>
+              <a class="btn sm" href="#forest">Играть<svg><use href="#i-play"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="game">
+          <span class="art"><svg viewBox="0 0 112 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="112" height="128" fill="#6cb554"/>
+            <path d="M0 20c20-14 30 8 50-6S90 6 112 18v-18H0z" fill="#4c9a4a"/><path d="M0 128c26-18 52 6 112-8v8z" fill="#3f8a3f"/>
+            <g transform="rotate(-8 56 64)"><rect x="18" y="26" width="76" height="82" rx="8" fill="#f4f2e6" stroke="#d8d4c0" stroke-width="2"/>
+            <path d="M56 84V60" stroke="#3f8f33" stroke-width="3" stroke-linecap="round"/><path d="M56 66c-12 1-19-5-21-14 11-2 20 4 21 14z" fill="#4fae3c"/><path d="M56 66c12 1 19-5 21-14-11-2-20 4-21 14z" fill="#7bcb58"/></g>
+            <text class="qm q1" x="88" y="30" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="30" fill="#f0b429">?</text>
+            <text class="qm q2" x="8" y="86" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="26" fill="#f0b429">?</text>
+          </svg></span>
+          <div class="g-body">
+            <h3>Эко-викторина</h3>
+            <p>Проверь свои знания о природе!</p>
+            <div class="g-foot">
+              <div class="meta"><span><svg class="ico clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 12V6.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hand2" d="M12 12l3.500 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>3 минуты</span><span><svg class="ico"><use href="#i-leaf"/></svg><b>+30 ЭКО</b></span></div>
+              <a class="btn sm" href="#quiz">Играть<svg><use href="#i-play"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="card rate-card">
+        <span class="k">Курс обмена</span>
+        <div class="eq num">300 ЭКО = 1 $</div>
+        <p>Отдай накопленные баллы природе: от 300 ЭКО. Мы переводим их в деньги и направляем на поддержку природы.</p>
+        <a class="btn sm light" href="#donate"><svg><use href="#i-heart"/></svg>Пожертвовать</a>
+        <small>Сообщество уже пожертвовало <b class="num" id="comm">0 ЭКО</b> (<span id="commUsd">$0,00</span>).</small>
+      </div>
+      <div class="card">
+        <h3>Лидеры недели</h3>
+        <ul class="mini" id="miniTop"></ul>
+        <a class="more" href="#rating">Весь рейтинг<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="why-teaser">
+      <svg class="big" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--brand)"/><path d="M14 40c0-14 8-22 28-24 0 16-8 26-24 26z" fill="var(--brand-fg)" opacity=".92"/></svg>
+      <div><h3>Почему важно защищать природу</h3><p>Воздух, вода и еда зависят от здоровой природы. Коротко о том, что мы можем потерять и как помочь.</p></div>
+      <a class="btn sm ghost" href="#why">Читать<svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RATING ============ -->
+<section class="view" id="view-rating" hidden>
+  <div class="wrap">
+    <div class="page-h">
+      <h1>Рейтинг: топ-10</h1>
+      <p>Игроки, которые накопили больше всего ЭКО-баллов. Каждый балл помогает природе: 300 ЭКО равны 1 доллару.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Период рейтинга">
+      <button type="button" role="tab" data-p="week" aria-selected="false">За неделю</button>
+      <button type="button" role="tab" data-p="month" aria-selected="false">За месяц</button>
+      <button type="button" role="tab" data-p="all" aria-selected="true">За всё время</button>
+    </div>
+    <ol class="board" id="board"></ol>
+    <div class="you">
+      <span><b>Твой результат: <span class="num" id="myPts">0</span> ЭКО</b> <span id="myRank" style="color:var(--muted)"></span></span>
+      <span id="myNeed" style="color:var(--muted)"></span>
+    </div>
+    <p class="note" id="rateNote"></p>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="view" id="view-why" hidden>
+  <div class="wrap">
+    <div class="page-h">
+      <h1>Почему важно защищать природу</h1>
+      <p>Природа не фон для нашей жизни, а её основа. Здоровые леса, чистая вода и живая почва кормят нас, дают воздух и держат климат в равновесии.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card"><svg class="why-air" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#cfe9f7"/><path d="M10 30c6-8 12 4 18-4s10 0 14-2M10 38c6-8 12 4 18-4s10 0 14-2" fill="none" stroke="#2f80c4" stroke-width="3" stroke-linecap="round"/><path d="M12 20c6-4 10 2 16-2s8-2 12-4" fill="none" stroke="#2f80c4" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg><h3>Воздух</h3><p>Леса и океаны производят кислород и поглощают углекислый газ. Без них дышать было бы труднее.</p></div>
+      <div class="why-card"><svg class="why-water" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#d6ecfa"/><path d="M26 8c8 10 12 16 12 23a12 12 0 0 1-24 0c0-7 4-13 12-23z" fill="#3a93d8"/><path d="M20 32a6 6 0 0 0 5 6" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/></svg><h3>Вода</h3><p>Реки, озёра и болота хранят и очищают пресную воду, которую мы пьём и которой поливаем поля.</p></div>
+      <div class="why-card"><svg class="why-food" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#e7f2cf"/><path d="M26 44V24" stroke="#3f8f33" stroke-width="3" stroke-linecap="round"/><path d="M26 30c-8 1-12-4-13-10 8-1 12 3 13 10zM26 24c8 1 12-4 13-10-8-1-12 3-13 10z" fill="#5fb24a"/><path d="M12 44h28" stroke="#6b4a33" stroke-width="4" stroke-linecap="round"/></svg><h3>Еда</h3><p>Плодородная почва, пчёлы и другие опылители дают нам урожай. Когда они исчезают, еды становится меньше.</p></div>
+      <div class="why-card"><svg class="why-sun" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#fdf0c8"/><circle cx="26" cy="26" r="9" fill="#f0b429"/><path d="M26 8v5M26 39v5M8 26h5M39 26h5M13.500 13.500l3.500 3.500M35 35l3.500 3.500M13.500 38.500l3.500-3.500M35 17l3.500-3.500" stroke="#f0b429" stroke-width="3" stroke-linecap="round"/></svg><h3>Климат</h3><p>Леса, торфяники и океан удерживают углерод и смягчают жару. Их защита помогает замедлить потепление.</p></div>
+    </div>
+
+    <section class="sec" style="padding-top:2rem">
+      <div class="sec-h"><svg><use href="#i-bars"/></svg><h2>Что говорят цифры</h2></div>
+      <div class="facts">
+        <div class="fact"><b>около 31%</b><span>суши Земли покрыто лесами</span></div>
+        <div class="fact"><b>~1 млн</b><span>видов растений и животных находятся под угрозой исчезновения</span></div>
+        <div class="fact"><b>2,5%</b><span>всей воды на планете составляет пресная вода</span></div>
+        <div class="fact"><b>около 1/3</b><span>мирового урожая зависит от опыления насекомыми</span></div>
+      </div>
+      <p class="note">По оценкам ФАО, IPBES и ООН. Цифры округлены.</p>
+    </section>
+
+    <section class="sec split" style="padding-top:2rem">
+      <div class="prose">
+        <div class="sec-h" style="margin-bottom:0"><svg><use href="#i-leaf"/></svg><h2>Что мы теряем</h2></div>
+        <p>Вырубка лесов, загрязнение воды и мусор разрушают дома для животных и растений. Когда исчезает один вид, цепочка питания меняется, и это отражается на людях.</p>
+        <p>Хорошая новость в том, что природа умеет восстанавливаться, если ей помочь. Посаженные деревья, чистые реки и меньше мусора дают результат уже через несколько лет.</p>
+      </div>
+      <div>
+        <div class="sec-h" style="margin-bottom:0"><svg><use href="#i-check"/></svg><h2>Что можно сделать уже сегодня</h2></div>
+        <ul class="steps">
+          <li><svg><use href="#i-check"/></svg><div><b>Сортируй мусор</b><span>Бумага, пластик и стекло получают вторую жизнь.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Бери многоразовое</b><span>Бутылка и сумка заменяют сотни одноразовых.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Сдавай батарейки</b><span>В обычном мусоре они отравляют почву и воду.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Сажай растения</b><span>Даже одно растение на подоконнике очищает воздух и радует глаз.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Экономь воду и свет</b><span>Закрытый кран и выключенная лампа тоже помогают.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="why-teaser" style="margin-top:2rem">
+      <svg class="big" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--brand)"/><path d="M14 40c0-14 8-22 28-24 0 16-8 26-24 26z" fill="var(--brand-fg)" opacity=".92"/></svg>
+      <div><h3>Помогай, пока играешь</h3><p>Играй в мини-игры: каждые 300 ЭКО превращаются в 1 доллар на поддержку природы.</p></div>
+      <button class="btn sm" type="button" data-jump="games">К играм<svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<!-- ============ SORT GAME ============ -->
+<section class="view" id="view-sort" hidden>
+  <div class="wrap">
+    <div class="page-h game-h">
+      <a class="back" href="#home"><svg class="ico"><use href="#i-arrow"/></svg>К играм</a>
+      <h1>Сортировка</h1>
+      <p>Перетащи мусор в нужный бак: стекло, пластик или био отходы. Можно просто нажать на предмет, а затем на бак.</p>
+    </div>
+    <div class="hud">
+      <div class="hud-i"><svg class="ico clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="hand" d="M12 12V6.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hand2" d="M12 12l3.500 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="num" id="sTime">0:00</b></div>
+      <div class="hud-i"><svg class="ico"><use href="#i-leaf"/></svg><b class="num" id="sDone">0 / 12</b></div>
+      <div class="hud-i"><svg class="ico"><use href="#i-coin"/></svg>Сегодня: <b class="num" id="sLim">0 / 250</b> ЭКО</div>
+      <div class="hud-i err"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.500 8.500l7 7M15.500 8.500l-7 7" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/></svg>Ошибки: <b class="num" id="sErr">0</b></div>
+    </div>
+    <p class="msg" id="sMsg" role="status" aria-live="polite"></p>
+    <div class="arena" id="arena">
+      <div class="junk" id="junk"></div>
+      <div class="bins" id="bins">
+        <button class="bin" type="button" data-bin="glass" aria-label="Бак для стекла">
+          <svg viewBox="0 0 140 150" aria-hidden="true">
+            <ellipse cx="70" cy="144" rx="50" ry="6" fill="#000" opacity=".15"/>
+            <g class="lid"><rect x="18" y="22" width="104" height="14" rx="6" fill="#2a7442"/><rect x="54" y="13" width="32" height="11" rx="5.500" fill="#2a7442"/></g>
+            <path d="M26 38h88l-8 98a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#3f9a5a"/>
+            <path d="M44 46l3 86M70 46v86M96 46l-3 86" stroke="#2a7442" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            <g class="badge"><circle cx="70" cy="90" r="27" fill="#fff"/><use href="#g-bottle" x="48" y="68" width="44" height="44"/></g>
+          </svg>
+          <span class="bin-name">Стекло</span><small>бутылки и банки</small>
+        </button>
+        <button class="bin" type="button" data-bin="plastic" aria-label="Бак для пластика">
+          <svg viewBox="0 0 140 150" aria-hidden="true">
+            <ellipse cx="70" cy="144" rx="50" ry="6" fill="#000" opacity=".15"/>
+            <g class="lid"><rect x="18" y="22" width="104" height="14" rx="6" fill="#c98a10"/><rect x="54" y="13" width="32" height="11" rx="5.500" fill="#c98a10"/></g>
+            <path d="M26 38h88l-8 98a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#f2b632"/>
+            <path d="M44 46l3 86M70 46v86M96 46l-3 86" stroke="#c98a10" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            <g class="badge"><circle cx="70" cy="90" r="27" fill="#fff"/><use href="#p-pet" x="48" y="68" width="44" height="44"/></g>
+          </svg>
+          <span class="bin-name">Пластик</span><small>бутылки, пакеты, упаковка</small>
+        </button>
+        <button class="bin" type="button" data-bin="bio" aria-label="Бак для био отходов">
+          <svg viewBox="0 0 140 150" aria-hidden="true">
+            <ellipse cx="70" cy="144" rx="50" ry="6" fill="#000" opacity=".15"/>
+            <g class="lid"><rect x="18" y="22" width="104" height="14" rx="6" fill="#6b4f35"/><rect x="54" y="13" width="32" height="11" rx="5.500" fill="#6b4f35"/></g>
+            <path d="M26 38h88l-8 98a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#8a6a4a"/>
+            <path d="M44 46l3 86M70 46v86M96 46l-3 86" stroke="#6b4f35" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+            <g class="badge"><circle cx="70" cy="90" r="27" fill="#fff"/><use href="#b-apple" x="48" y="68" width="44" height="44"/></g>
+          </svg>
+          <span class="bin-name">Био отходы</span><small>еда и растения</small>
+        </button>
+      </div>
+
+      <div class="ovl" id="sStart">
+        <div class="ovl-card">
+          <h2>Готов сортировать?</h2>
+          <ul class="rules">
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-bottle"/></svg><span>Бутылки и банки из стекла идут в бак «Стекло»</span></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-pet"/></svg><span>Пластиковая упаковка идёт в бак «Пластик»</span></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-apple"/></svg><span>Остатки еды и скорлупа идут в бак «Био отходы»</span></li>
+          </ul>
+          <p class="lim" id="sLimMsg" hidden></p>
+          <button class="btn" id="sPlay" type="button"><svg><use href="#i-play"/></svg>Начать игру</button>
+        </div>
+      </div>
+
+      <div class="ovl" id="sEnd" hidden>
+        <div class="ovl-card">
+          <h2 id="sEndTitle">Отличная работа!</h2>
+          <div class="stars" id="sStars"></div>
+          <p id="sEndStats"></p>
+          <div class="reward"><svg class="coin"><use href="#i-coin"/></svg><b id="sReward">+50 ЭКО</b></div>
+          <p id="sRewardUsd"></p>
+          <div class="cta">
+            <button class="btn" id="sAgain" type="button"><svg><use href="#i-play"/></svg>Играть ещё</button>
+            <a class="btn ghost" href="#home">На главную</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ DONATE ============ -->
+<section class="view" id="view-donate" hidden>
+  <div class="wrap">
+    <div class="page-h">
+      <h1>Помочь природе</h1>
+      <p>Отдай накопленные ЭКО на поддержку природы. 300 ЭКО равны 1 доллару, минимальное пожертвование 300 ЭКО.</p>
+    </div>
+    <div class="split-d">
+      <div class="card don-card">
+        <div class="don-bal">
+          <svg class="coin" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-coin"/></svg>
+          <div><small>Твой баланс</small><b class="num"><span data-pts>0</span> ЭКО</b><span class="usd"><span data-usd>$0,00</span></span></div>
+        </div>
+        <label class="don-l" for="donIn">Сколько ЭКО отдать</label>
+        <div class="don-field"><input id="donIn" type="number" inputmode="numeric" min="300" step="1" placeholder="300"><span>ЭКО</span></div>
+        <div class="chips" id="donChips">
+          <button type="button" data-v="300">300</button>
+          <button type="button" data-v="600">600</button>
+          <button type="button" data-v="900">900</button>
+          <button type="button" data-v="max">Максимум</button>
+        </div>
+        <div class="don-eq" id="donEq">= $0,00</div>
+        <p class="don-err" id="donErr" role="alert"></p>
+        <div class="don-ask" id="donAsk" hidden>
+          <p id="donAskTxt"></p>
+          <div class="cta">
+            <button class="btn" id="donYes" type="button"><svg><use href="#i-heart"/></svg>Да, пожертвовать</button>
+            <button class="btn ghost" id="donNo" type="button">Отмена</button>
+          </div>
+        </div>
+        <button class="btn" id="donBtn" type="button"><svg><use href="#i-heart"/></svg>Пожертвовать</button>
+        <div class="don-ok" id="donOk" hidden role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span id="donOkTxt"></span></div>
+        <p class="note" id="donNote"></p>
+      </div>
+      <div class="card">
+        <h3>Твои пожертвования</h3>
+        <p class="don-total" id="donTotal">Пока нет. Начни с 300 ЭКО.</p>
+        <ul class="mini" id="donList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="view-quiz" hidden>
+  <div class="wrap">
+    <div class="page-h game-h">
+      <a class="back" href="#home"><svg class="ico"><use href="#i-arrow"/></svg>К играм</a>
+      <h1>Эко-викторина</h1>
+      <p>Ответь на 6 вопросов о природе. На каждый даётся 30 секунд. За верный ответ ты получаешь 5 ЭКО.</p>
+    </div>
+    <div class="hud">
+      <div class="hud-i"><svg class="ico"><use href="#i-leaf"/></svg>Вопрос <b class="num" id="qN">1</b> из 6</div>
+      <div class="hud-i"><svg class="ico"><use href="#i-check"/></svg>Верно: <b class="num" id="qOk">0</b></div>
+      <div class="hud-i"><svg class="ico"><use href="#i-coin"/></svg>Сегодня: <b class="num" id="qLim">0 / 150</b> ЭКО</div>
+    </div>
+    <div class="quiz" id="quiz">
+      <div class="q-top">
+        <span class="q-badge" aria-hidden="true">?</span>
+        <div class="q-bar" id="qBar"><i id="qFill"></i></div>
+        <span class="q-sec"><span id="qSec">30</span> с</span>
+      </div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-fb" id="qFb" hidden role="status" aria-live="polite"></div>
+      <div class="q-next" id="qNext" hidden><button class="btn" id="qNextBtn" type="button">Дальше<svg><use href="#i-arrow"/></svg></button></div>
+
+      <div class="ovl" id="qStart">
+        <div class="ovl-card">
+          <h2>Проверь свои знания</h2>
+          <ul class="rules">
+            <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f0b429"/><text x="24" y="33" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="28" fill="#3b2a00">?</text></svg><span>6 вопросов о природе и переработке</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--brand)"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V6.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>30 секунд на каждый ответ</span></li>
+            <li><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-coin"/></svg><span>5 ЭКО за каждый верный ответ, до 30 ЭКО</span></li>
+          </ul>
+          <p class="lim" id="qLimMsg" hidden></p>
+          <button class="btn" id="qPlay" type="button"><svg><use href="#i-play"/></svg>Начать</button>
+        </div>
+      </div>
+
+      <div class="ovl" id="qEnd" hidden>
+        <div class="ovl-card">
+          <h2 id="qEndTitle">Отличный результат!</h2>
+          <div class="stars" id="qStars"></div>
+          <p id="qEndStats"></p>
+          <div class="reward"><svg class="coin"><use href="#i-coin"/></svg><b id="qReward">+30 ЭКО</b></div>
+          <p id="qRewardUsd"></p>
+          <div class="cta">
+            <button class="btn" id="qAgain" type="button"><svg><use href="#i-play"/></svg>Ещё раз</button>
+            <a class="btn ghost" href="#home">На главную</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOREST GAME ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="f-can" viewBox="0 0 64 64"><path d="M46 34l12-14" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round"/><rect x="54" y="13" width="9" height="8" rx="2" transform="rotate(-48 58 17)" fill="#2f6fa8"/><path d="M14 26c-8 0-8 16 0 16" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round"/><path d="M12 22h34l-2 30a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#4aa3e8"/><rect x="12" y="19" width="36" height="6" rx="3" fill="#2f80c4"/><path d="M20 32v14" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="f-bag" viewBox="0 0 64 64"><path d="M20 10h24l-3 8h-18z" fill="#a8763a"/><path d="M16 18h32c3 8 6 18 4 34a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5c-2-16 1-26 4-34z" fill="#c8924c"/><rect x="20" y="30" width="24" height="20" rx="5" fill="#f6ebd2"/><path d="M26 45c0-7 4-10 11-11 0 7-4 11-11 11z" fill="#4fae3c"/><path d="M26 44c3-4 6-7 9-8" stroke="#f6ebd2" stroke-width="1.500" stroke-linecap="round"/></symbol>
+</svg>
+<section class="view" id="view-forest" hidden>
+  <div class="wrap">
+    <div class="page-h game-h">
+      <a class="back" href="#home"><svg class="ico"><use href="#i-arrow"/></svg>К играм</a>
+      <h1>Посади лес</h1>
+      <p>Каждый день поливай и удобряй росток. За день ухода ты получаешь 30 ЭКО, а за неделю без пропусков ещё 500 ЭКО.</p>
+    </div>
+    <div class="hud">
+      <div class="hud-i"><svg class="ico"><use href="#i-cal"/></svg>День <b class="num" id="fDay">1</b> из 7</div>
+      <div class="hud-i"><svg class="ico"><use href="#i-leaf"/></svg>Заработано: <b class="num" id="fEarn">0</b> ЭКО</div>
+    </div>
+    <p class="msg" id="fMsg" role="status" aria-live="polite"></p>
+    <div class="arena forest" id="fArena">
+      <div class="f-scene" id="fScene">
+        <svg class="tree" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Росток, который растёт с каждым днём ухода">
+          <g class="f-sun"><circle cx="250" cy="50" r="17" fill="#f7c948"/><path d="M250 20v-9M250 80v9M220 50h-9M280 50h9M229 29l-6-6M271 71l6 6M229 71l-6 6M271 29l6-6" stroke="#f7c948" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="f-cloud" fill="#fff" opacity=".85"><ellipse cx="60" cy="48" rx="26" ry="10"/><ellipse cx="78" cy="42" rx="18" ry="10"/></g>
+          <g class="f-cloud c2" fill="#fff" opacity=".7"><ellipse cx="170" cy="30" rx="20" ry="8"/><ellipse cx="184" cy="25" rx="14" ry="8"/></g>
+          <ellipse class="f-soil" cx="150" cy="254" rx="62" ry="13" fill="#7d5a40"/>
+          <rect id="tTrunk" x="148" y="234" width="4" height="16" rx="2" fill="#7a5233"/>
+          <g class="f-crown">
+            <circle id="tC2" cx="150" cy="230" r="8" fill="#4fae3c"/>
+            <circle id="tC3" cx="150" cy="230" r="8" fill="#4fae3c"/>
+            <circle id="tC1" cx="150" cy="230" r="10" fill="#6cc04a"/>
+            <g id="tFruit" opacity="0"><circle cx="128" cy="96" r="6" fill="#e04848"/><circle cx="168" cy="82" r="6" fill="#e04848"/><circle cx="148" cy="122" r="6" fill="#e04848"/><circle cx="188" cy="112" r="6" fill="#e04848"/><circle cx="112" cy="124" r="6" fill="#e04848"/></g>
+          </g>
+        </svg>
+        <div class="f-fx" id="fFx"></div>
+        <div class="f-ground" aria-hidden="true"></div>
+      </div>
+      <div class="f-acts" id="fActs">
+        <button class="act water" type="button" id="aWater" aria-pressed="false">
+          <svg class="ic" aria-hidden="true"><use href="#f-can"/></svg>
+          <span class="t"><b>Полить</b><small>на сегодня</small></span>
+          <span class="ck"><svg><use href="#i-check"/></svg></span>
+        </button>
+        <button class="act fert" type="button" id="aFert" aria-pressed="false">
+          <svg class="ic" aria-hidden="true"><use href="#f-bag"/></svg>
+          <span class="t"><b>Удобрить</b><small>на сегодня</small></span>
+          <span class="ck"><svg><use href="#i-check"/></svg></span>
+        </button>
+      </div>
+
+      <div class="ovl" id="fStart">
+        <div class="ovl-card">
+          <h2>Посади свой лес</h2>
+          <ul class="rules">
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#f-can"/></svg><span>Каждый день поливай росток</span></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#f-bag"/></svg><span>Каждый день удобряй его</span></li>
+            <li><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-coin"/></svg><span>30 ЭКО за каждый день и 500 ЭКО, когда дерево вырастет</span></li>
+          </ul>
+          <button class="btn" id="fPlant" type="button"><svg><use href="#i-play"/></svg>Посадить росток</button>
+        </div>
+      </div>
+
+      <div class="ovl" id="fEnd" hidden>
+        <div class="ovl-card">
+          <h2>Дерево выросло!</h2>
+          <p>Ты ухаживал за ним все 7 дней подряд.</p>
+          <div class="reward"><svg class="coin"><use href="#i-coin"/></svg><b>+500 ЭКО</b></div>
+          <p id="fEndTotal"></p>
+          <div class="cta">
+            <button class="btn" id="fNew" type="button"><svg><use href="#i-play"/></svg>Посадить новое</button>
+            <a class="btn ghost" href="#home">На главную</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="days" id="fDays" aria-label="Дни недели"></ol>
+
+    <div class="f-info">
+      <button class="btn ghost sm" id="fRestart" type="button" hidden>Начать неделю заново</button>
+    </div>
+    <div class="f-rules">
+      <span><b>Как считаются баллы.</b> День засчитывается, когда ты и полил, и удобрил росток. Это даёт 30 ЭКО.</span>
+      <span>Если пропустить день, бонус 500 ЭКО за неделю недоступен. Тогда можно начать заново.</span>
+      <span>За день ухода в игре можно получить не больше 30 ЭКО. Недельный бонус 500 ЭКО в дневной лимит не входит.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var COUNT=6,PER=5,SECS=30;
+  // First answer in each list is the correct one; options are shuffled at runtime.
+  var POOL=[
+    {q:'Какой газ деревья поглощают из воздуха?',a:['Углекислый газ','Кислород','Азот','Гелий'],e:'Деревья забирают углекислый газ и выделяют кислород.'},
+    {q:'Как называется процесс, при котором растения создают кислород?',a:['Фотосинтез','Испарение','Опыление','Брожение'],e:'При фотосинтезе растения используют свет, воду и углекислый газ.'},
+    {q:'Сколько времени разлагается пластиковая бутылка?',a:['Сотни лет','Несколько недель','Около 2 лет','Около 10 лет'],e:'Пластик очень медленно разрушается, поэтому его лучше сдавать на переработку.'},
+    {q:'Какой материал можно перерабатывать много раз без потери качества?',a:['Стекло','Одноразовый пакет','Использованная салфетка','Старая резина'],e:'Стекло можно переплавлять снова и снова.'},
+    {q:'Какую часть поверхности Земли занимает вода?',a:['Около 71%','Около 30%','Около 50%','Около 90%'],e:'Воды на планете много, но пресной среди неё всего около 2,5%.'},
+    {q:'Какой океан самый большой?',a:['Тихий','Атлантический','Индийский','Северный Ледовитый'],e:'Тихий океан больше всех остальных океанов.'},
+    {q:'Почему батарейки нельзя выбрасывать в обычный мусор?',a:['В них есть тяжёлые металлы','Они слишком тяжёлые','Они быстро гниют','Они горят на солнце'],e:'Тяжёлые металлы попадают в почву и воду, поэтому батарейки сдают отдельно.'},
+    {q:'Что такое компост?',a:['Удобрение из органических отходов','Вид пластика','Мусорный бак для стекла','Очиститель воды'],e:'Остатки еды и листья перегнивают и становятся удобрением для почвы.'},
+    {q:'Какие насекомые опыляют больше всего культурных растений?',a:['Пчёлы','Комары','Тараканы','Мухи-однодневки'],e:'Многие овощи, фрукты и ягоды дают урожай благодаря пчёлам.'},
+    {q:'Какой из источников энергии возобновляемый?',a:['Ветер','Уголь','Нефть','Природный газ'],e:'Ветер, солнце и вода не заканчиваются, в отличие от ископаемого топлива.'},
+    {q:'От чего защищает нас озоновый слой?',a:['От вредного ультрафиолета','От метеоритов','От шума','От ветра'],e:'Озоновый слой задерживает значительную часть вредного ультрафиолета.'},
+    {q:'Что помогает экономить воду?',a:['Закрывать кран, пока чистишь зубы','Мыть посуду под сильной струёй','Поливать цветы каждый час','Оставлять кран открытым'],e:'Так можно сберечь несколько литров воды каждый раз.'},
+    {q:'Что лучше для природы?',a:['Многоразовая сумка','Новый пакет при каждой покупке','Одноразовая посуда','Выбрасывать бутылки в лес'],e:'Одна многоразовая сумка заменяет сотни пакетов.'},
+    {q:'Что такое Красная книга?',a:['Список редких и исчезающих видов','Книга рецептов','Атлас дорог','Справочник по погоде'],e:'В неё вносят животных и растения, которым нужна особая защита.'},
+    {q:'Из чего делают бумагу?',a:['Из древесины','Из стекла','Из нефти','Из песка'],e:'Сдавая макулатуру, мы сохраняем деревья.'},
+    {q:'Куда нужно выбрасывать банановую кожуру?',a:['В био отходы','В стекло','В пластик','В батарейки'],e:'Кожура разлагается и подходит для компоста.'}
+  ];
+  var L='АБВГ'.split('');
+  var st={list:[],i:0,ok:0,locked:true,t0:0,timer:null};
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function stop(){if(st.timer){clearInterval(st.timer);st.timer=null}}
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+  function limitUi(){
+    var s=EkoApi.state,g=s&&s.today.games.quiz;if(!g)return;
+    $('#qLim').textContent=g.earned+' / '+g.cap;
+    var m=$('#qLimMsg'),b=$('#qPlay');
+    if(g.left<=0){m.textContent='Лимит на сегодня исчерпан ('+g.cap+' ЭКО). Возвращайся завтра!';m.hidden=false;b.disabled=true}
+    else{m.hidden=true;b.disabled=false}
+  }
+  function startQuiz(){
+    EkoApi.startGame('quiz').then(function(r){
+      st.token=r.token;$('#qStart').hidden=true;$('#qEnd').hidden=true;run();
+    },function(e){
+      $('#qEnd').hidden=true;$('#qStart').hidden=false;limitUi();
+      if(e.code!=='limit'){var m=$('#qLimMsg');m.textContent=EkoApi.errText(e.code);m.hidden=false}
+    });
+  }
+
+  function newGame(auto){
+    stop();
+    st.list=shuffle(POOL.slice()).slice(0,COUNT).map(function(q){
+      var opts=shuffle(q.a.map(function(t,k){return {t:t,ok:k===0}}));
+      return {q:q.q,e:q.e,opts:opts};
+    });
+    st.i=0;st.ok=0;st.locked=true;
+    $('#qOk').textContent='0';
+    $('#qEnd').hidden=true;$$('.conf',$('#qEnd')).forEach(function(c){c.remove()});
+    $('#qStart').hidden=!!auto;
+    show();
+    if(auto)startQuiz();
+  }
+
+  function show(){
+    var q=st.list[st.i];
+    $('#qN').textContent=st.i+1;
+    $('#qText').textContent=q.q;
+    $('#qOpts').innerHTML=q.opts.map(function(o,k){
+      return '<button class="q-opt" type="button" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(o.t)+'</span></button>';
+    }).join('');
+    $('#qFb').hidden=true;$('#qNext').hidden=true;
+    $('#qFill').style.transform='scaleX(1)';$('#qBar').classList.remove('low');$('#qSec').textContent=SECS;
+    $$('.q-opt').forEach(function(b){b.disabled=true});
+  }
+
+  function run(){
+    st.locked=false;st.t0=Date.now();
+    $$('.q-opt').forEach(function(b){b.disabled=false});
+    stop();
+    st.timer=setInterval(tick,100);
+  }
+  function tick(){
+    if($('#view-quiz').hidden){stop();return}
+    var left=Math.max(0,SECS-(Date.now()-st.t0)/1000);
+    $('#qFill').style.transform='scaleX('+(left/SECS)+')';
+    $('#qSec').textContent=Math.ceil(left);
+    $('#qBar').classList.toggle('low',left<=8);
+    if(left<=0)answer(-1);
+  }
+
+  function answer(k){
+    if(st.locked)return;
+    st.locked=true;stop();
+    var q=st.list[st.i],good=k>=0&&q.opts[k].ok;
+    if(good){st.ok++;$('#qOk').textContent=st.ok}
+    $$('.q-opt').forEach(function(b,idx){
+      b.disabled=true;
+      if(q.opts[idx].ok)b.classList.add('right');
+      else if(idx===k)b.classList.add('wrong');
+    });
+    var head=good?'<b class="ok">Верно!</b>':(k<0?'<b class="no">Время вышло.</b>':'<b class="no">Не совсем.</b>');
+    var right=good?'':'<span>Правильный ответ: '+esc(q.opts.filter(function(o){return o.ok})[0].t)+'.</span>';
+    $('#qFb').innerHTML=head+right+'<span>'+esc(q.e)+'</span>';
+    $('#qFb').hidden=false;
+    $('#qNextBtn').firstChild.textContent=st.i===COUNT-1?'Результат':'Дальше';
+    $('#qNext').hidden=false;
+    $('#qNextBtn').focus({preventScroll:true});
+  }
+
+  function next(){
+    if(st.i>=COUNT-1){finish();return}
+    st.i++;show();run();
+  }
+
+  function confetti(){
+    var colors=['#5aae3f','#f0b429','#2f80c4','#e9484a'],host=$('#qEnd');
+    for(var i=0;i<24;i++){
+      var s=document.createElement('i');s.className='conf';
+      s.style.setProperty('--x',(Math.random()*100).toFixed(1)+'%');
+      s.style.setProperty('--t',(1.8+Math.random()*1.4).toFixed(2)+'s');
+      s.style.setProperty('--c',colors[i%4]);
+      s.style.animationDelay=(Math.random()*0.7).toFixed(2)+'s';
+      host.appendChild(s);
+    }
+  }
+  function finish(){
+    var stars=st.ok>=5?3:(st.ok>=3?2:(st.ok>=1?1:0));
+    $('#qEndTitle').textContent=st.ok===COUNT?'Идеально!':(st.ok>=3?'Отличный результат!':'Попробуй ещё раз');
+    $('#qStars').innerHTML=[1,2,3].map(function(n){
+      return '<svg class="'+(n<=stars?'on':'')+'" style="--d:'+(0.15*n+0.2).toFixed(2)+'s" aria-hidden="true"><use href="#i-star"/></svg>';
+    }).join('');
+    $('#qEndStats').textContent='Верных ответов: '+st.ok+' из '+COUNT;
+    $('#qReward').textContent='…';$('#qRewardUsd').textContent='Начисляем баллы…';
+    $('#qEnd').hidden=false;
+    EkoApi.finishGame('quiz',st.token,{correct:st.ok}).then(function(r){
+      $('#qReward').textContent='+'+r.granted+' ЭКО';
+      $('#qRewardUsd').textContent=r.limited?(r.granted>0?'Начислено '+r.granted+' из '+r.requested+': достигнут дневной лимит.':'Дневной лимит достигнут, баллы не начислены.'):(r.granted?'≈ '+Rules.usd(Rules.cents(r.granted))+' на поддержку природы':'В следующий раз получится лучше.');
+      if(r.granted>0)confetti();
+      limitUi();
+    },function(e){
+      $('#qReward').textContent='+0 ЭКО';$('#qRewardUsd').textContent=EkoApi.errText(e.code);
+    });
+  }
+
+  function route(){
+    setTimeout(function(){
+      if((location.hash||'')==='#quiz'){newGame(false);limitUi();EkoApi.refresh().then(limitUi)}else{stop();st.locked=true}
+    },0);
+  }
+
+  function init(){
+    if(!$('#quiz'))return;
+    $('#qOpts').addEventListener('click',function(e){
+      var b=e.target.closest('.q-opt');if(b)answer(+b.dataset.k);
+    });
+    $('#qPlay').addEventListener('click',startQuiz);
+    $('#qNextBtn').addEventListener('click',next);
+    EkoApi.on(limitUi);EkoApi.ready.then(limitUi);
+    $('#qAgain').addEventListener('click',function(){newGame(true)});
+    window.addEventListener('hashchange',route);
+    route();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<footer>
+  <svg class="hills" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C150 20 300 25 450 60S750 110 900 65s200-40 300-5V130H0z" fill="var(--hill-a)"/><path d="M0 100C200 55 350 65 520 95s420 20 680-30V130H0z" fill="var(--hill-b)"/></svg>
+  <div class="foot-in"><div class="wrap"><span><b>ЭкоМир</b> — играй, заботься, меняй мир.</span><span>300 ЭКО = 1 $ на поддержку природы</span></div></div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var rnd=function(a,b){return a+Math.random()*(b-a)};
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  var ITEMS=[
+    {id:'g-bottle',n:'Стеклянная бутылка',b:'glass'},
+    {id:'g-brown',n:'Бутылка из тёмного стекла',b:'glass'},
+    {id:'g-jar',n:'Стеклянная банка',b:'glass'},
+    {id:'g-vial',n:'Стеклянный флакон',b:'glass'},
+    {id:'p-pet',n:'Пластиковая бутылка',b:'plastic'},
+    {id:'p-cup',n:'Стаканчик от йогурта',b:'plastic'},
+    {id:'p-bag',n:'Пластиковый пакет',b:'plastic'},
+    {id:'p-box',n:'Пластиковый контейнер',b:'plastic'},
+    {id:'b-apple',n:'Яблочный огрызок',b:'bio'},
+    {id:'b-banana',n:'Банановая кожура',b:'bio'},
+    {id:'b-egg',n:'Яичная скорлупа',b:'bio'},
+    {id:'b-bread',n:'Корка хлеба',b:'bio'}
+  ];
+  var BIN={glass:'Стекло',plastic:'Пластик',bio:'Био отходы'};
+  var st={playing:false,sorted:0,errors:0,t0:0,timer:null,objs:[],selected:null};
+  var arena,junk,bins,msgEl,rt;
+
+  function say(t,kind){msgEl.textContent=t||'';msgEl.className='msg'+(kind?' '+kind:'')}
+  function fmtT(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+  function hud(){$('#sDone').textContent=st.sorted+' / '+ITEMS.length;$('#sErr').textContent=st.errors}
+  function stopTimer(){if(st.timer){clearInterval(st.timer);st.timer=null}}
+  function tick(){
+    if($('#view-sort').hidden){stopTimer();st.playing=false;return}
+    $('#sTime').textContent=fmtT(Math.floor((Date.now()-st.t0)/1000));
+  }
+  function startTimer(){stopTimer();st.t0=Date.now();st.timer=setInterval(tick,250)}
+
+  function place(){
+    var W=junk.clientWidth,H=junk.clientHeight;
+    st.objs.forEach(function(o){if(o.gone)return;o.el.style.left=(o.fx*W)+'px';o.el.style.top=(o.fy*H)+'px'});
+  }
+
+  function setup(auto){
+    stopTimer();
+    if($('#view-sort').hidden)return;
+    var W=junk.clientWidth;
+    if(!W){setTimeout(function(){setup(auto)},60);return}
+    st.playing=false;st.sorted=0;st.errors=0;st.selected=null;st.objs=[];
+    $('#sTime').textContent='0:00';hud();say('');
+    $('#sEnd').hidden=true;$('#sStart').hidden=!!auto;
+    $$('.conf',arena).forEach(function(c){c.remove()});
+    arena.classList.remove('armed');
+    junk.innerHTML='';
+
+    var size=W<420?56:64;
+    arena.style.setProperty('--isz',size+'px');
+    var target=W<420?84:92;
+    var cols=Math.max(3,Math.floor(W/target)),cell=W/cols,cellH=cell*0.92;
+    var rows=Math.max(3,Math.ceil(ITEMS.length/cols)+1);
+    var H=Math.round(rows*cellH+10);
+    junk.style.height=H+'px';
+    var spots=[];for(var s=0;s<cols*rows;s++)spots.push(s);
+    spots=shuffle(spots).slice(0,ITEMS.length);
+    var list=shuffle(ITEMS.slice());
+    list.forEach(function(it,k){
+      var c=spots[k]%cols,r=Math.floor(spots[k]/cols);
+      var jx=Math.max(0,(cell-size)/2-2),jy=Math.max(0,(cellH-size)/2-2);
+      var x=c*cell+(cell-size)/2+rnd(-jx,jx),y=r*cellH+(cellH-size)/2+rnd(-jy,jy)+4;
+      var el=document.createElement('button');
+      el.type='button';el.className='junk-item';
+      el.setAttribute('aria-label',it.n+'. Выбери и отправь в бак');
+      el.innerHTML='<svg viewBox="0 0 64 64" style="--r:'+Math.round(rnd(-14,14))+'deg;--d:-'+rnd(0,3).toFixed(2)+'s" aria-hidden="true"><use href="#'+it.id+'"/></svg>';
+      var o={el:el,it:it,fx:x/W,fy:y/H,gone:false,tx:0,ty:0};
+      st.objs.push(o);junk.appendChild(el);bind(o);
+    });
+    place();
+    limitUi();
+    if(auto)begin();
+  }
+
+  function limitUi(){
+    var s=EkoApi.state,g=s&&s.today.games.sort;if(!g)return;
+    $('#sLim').textContent=g.earned+' / '+g.cap;
+    var m=$('#sLimMsg'),b=$('#sPlay');
+    if(g.left<=0){m.textContent='Лимит на сегодня исчерпан ('+g.cap+' ЭКО). Возвращайся завтра!';m.hidden=false;b.disabled=true}
+    else{m.hidden=true;b.disabled=false}
+  }
+  function begin(){
+    EkoApi.startGame('sort').then(function(r){
+      st.token=r.token;st.playing=true;$('#sStart').hidden=true;$('#sEnd').hidden=true;startTimer();
+      say('Перетащи предмет в нужный бак.');
+    },function(e){
+      $('#sEnd').hidden=true;$('#sStart').hidden=false;limitUi();
+      if(e.code!=='limit'){var m=$('#sLimMsg');m.textContent=EkoApi.errText(e.code);m.hidden=false}
+    });
+  }
+
+  function binAt(x,y){
+    var found=null;
+    $$('.bin',bins).forEach(function(b){
+      var q=b.getBoundingClientRect();
+      if(x>=q.left&&x<=q.right&&y>=q.top-10&&y<=q.bottom+10)found=b;
+    });
+    return found;
+  }
+  function setHot(b){$$('.bin',bins).forEach(function(x){x.classList.toggle('hot',x===b)})}
+
+  function select(o){
+    if(st.selected&&st.selected.el)st.selected.el.classList.remove('sel');
+    st.selected=o||null;
+    if(o){o.el.classList.add('sel');say('Теперь нажми на нужный бак.')}
+    arena.classList.toggle('armed',!!o);
+  }
+
+  function back(o){
+    o.el.classList.add('snap');o.el.style.transform='';o.tx=0;o.ty=0;
+    setTimeout(function(){o.el.classList.remove('snap')},320);
+  }
+
+  function flash(el,cls,ms){el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},ms)}
+
+  function attempt(o,binEl){
+    if(o.gone||!st.playing)return;
+    select(null);
+    var good=o.it.b===binEl.dataset.bin;
+    if(good){
+      o.gone=true;st.sorted++;hud();
+      var a=o.el.getBoundingClientRect(),b=binEl.getBoundingClientRect();
+      var dx=o.tx+(b.left+b.width/2-(a.left+a.width/2));
+      var dy=o.ty+(b.top+b.height*0.35-(a.top+a.height/2));
+      o.el.classList.remove('drag');o.el.classList.add('fly');
+      o.el.style.transform='translate('+dx+'px,'+dy+'px) scale(.25)';
+      o.el.style.opacity='0';
+      setTimeout(function(){o.el.remove()},420);
+      flash(binEl,'ok',520);
+      var ar=arena.getBoundingClientRect();
+      var p=document.createElement('span');p.className='plus';p.textContent='+1';
+      p.style.left=(b.left-ar.left+b.width/2-12)+'px';p.style.top=(b.top-ar.top+8)+'px';
+      arena.appendChild(p);setTimeout(function(){p.remove()},850);
+      say('Верно! «'+o.it.n+'» идёт в бак «'+BIN[o.it.b]+'».','ok');
+      if(st.sorted===ITEMS.length)setTimeout(finish,600);
+    }else{
+      st.errors++;hud();
+      back(o);flash(o.el,'oops',500);flash(binEl,'bad',460);
+      var e=$('.hud-i.err');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');
+      say('Не тот бак. «'+o.it.n+'» нужно положить в «'+BIN[o.it.b]+'».','bad');
+    }
+  }
+
+  function bind(o){
+    var el=o.el,d=null;
+    el.addEventListener('pointerdown',function(e){
+      if(!st.playing||o.gone)return;
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      d={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId};
+      try{el.setPointerCapture(e.pointerId)}catch(err){}
+      el.classList.add('drag');
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!d||e.pointerId!==d.id)return;
+      var dx=e.clientX-d.x,dy=e.clientY-d.y;
+      if(!d.moved&&Math.hypot(dx,dy)>6)d.moved=true;
+      if(d.moved){
+        o.tx=dx;o.ty=dy;
+        el.style.transform='translate('+dx+'px,'+dy+'px) scale(1.18)';
+        setHot(binAt(e.clientX,e.clientY));
+      }
+    });
+    function end(e,cancel){
+      if(!d||e.pointerId!==d.id)return;
+      var moved=d.moved;d=null;
+      el.classList.remove('drag');
+      try{el.releasePointerCapture(e.pointerId)}catch(err){}
+      var target=(moved&&!cancel)?binAt(e.clientX,e.clientY):null;
+      setHot(null);
+      if(!moved){if(!cancel)select(st.selected===o?null:o);return}
+      if(target)attempt(o,target);else back(o);
+    }
+    el.addEventListener('pointerup',function(e){end(e,false)});
+    el.addEventListener('pointercancel',function(e){end(e,true)});
+    el.addEventListener('click',function(e){
+      if(e.detail===0&&st.playing&&!o.gone)select(st.selected===o?null:o);
+    });
+  }
+
+  function confetti(){
+    var colors=['#5aae3f','#f0b429','#2f80c4','#e9484a'];
+    for(var i=0;i<26;i++){
+      var s=document.createElement('i');s.className='conf';
+      s.style.setProperty('--x',rnd(0,100).toFixed(1)+'%');
+      s.style.setProperty('--t',rnd(1.8,3.2).toFixed(2)+'s');
+      s.style.setProperty('--c',colors[i%4]);
+      s.style.animationDelay=rnd(0,.7).toFixed(2)+'s';
+      $('#sEnd').appendChild(s);
+    }
+  }
+
+  function finish(){
+    stopTimer();st.playing=false;
+    var secs=Math.floor((Date.now()-st.t0)/1000);
+    var stars=st.errors<=1?3:(st.errors<=3?2:1);
+    $('#sEndTitle').textContent=stars===3?'Отличная работа!':(stars===2?'Хорошо!':'Неплохо, попробуй ещё');
+    $('#sStars').innerHTML=[1,2,3].map(function(i){
+      return '<svg class="'+(i<=stars?'on':'')+'" style="--d:'+(0.15*i+0.2).toFixed(2)+'s" aria-hidden="true"><use href="#i-star"/></svg>';
+    }).join('');
+    $('#sEndStats').textContent='Время: '+fmtT(secs)+' · Ошибки: '+st.errors;
+    $('#sReward').textContent='…';$('#sRewardUsd').textContent='Начисляем баллы…';
+    $('#sEnd').hidden=false;say('');
+    EkoApi.finishGame('sort',st.token,{errors:st.errors}).then(function(r){
+      $('#sReward').textContent='+'+r.granted+' ЭКО';
+      $('#sRewardUsd').textContent=r.limited?(r.granted>0?'Начислено '+r.granted+' из '+r.requested+': достигнут дневной лимит.':'Дневной лимит достигнут, баллы не начислены.'):'≈ '+Rules.usd(Rules.cents(r.granted))+' на поддержку природы';
+      if(r.granted>0)confetti();
+      limitUi();
+    },function(e){
+      $('#sReward').textContent='+0 ЭКО';$('#sRewardUsd').textContent=EkoApi.errText(e.code);
+    });
+  }
+
+  function route(){
+    setTimeout(function(){
+      var h=(location.hash||'').replace('#','');
+      if(h==='sort'){setup(false);EkoApi.refresh().then(limitUi)}else{stopTimer();st.playing=false}
+    },0);
+  }
+
+  function init(){
+    arena=$('#arena');junk=$('#junk');bins=$('#bins');msgEl=$('#sMsg');
+    if(!arena)return;
+    bins.addEventListener('click',function(e){
+      var b=e.target.closest('.bin');if(!b)return;
+      if(!st.playing)return;
+      if(st.selected)attempt(st.selected,b);
+      else say('Сначала выбери предмет: нажми на него или перетащи в бак.');
+    });
+    $('#sPlay').addEventListener('click',begin);
+    EkoApi.on(limitUi);EkoApi.ready.then(limitUi);
+    $('#sAgain').addEventListener('click',function(){setup(true)});
+    window.addEventListener('hashchange',route);
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){if(!$('#view-sort').hidden)place()},120);
+    });
+    route();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var D=7;
+  var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var shown=0,anim=null,msgEl,busy=false;
+
+  function say(t,k){msgEl.textContent=t||'';msgEl.className='msg'+(k?' '+k:'')}
+
+  /* ---- дерево ---- */
+  function draw(g){
+    var h=16+g*17,top=250-h,R=10+g*7.5,tw=3+g*1.3;
+    var tr=$('#tTrunk');
+    tr.setAttribute('x',150-tw/2);tr.setAttribute('y',top);tr.setAttribute('width',tw);tr.setAttribute('height',h+4);
+    var c1=$('#tC1'),c2=$('#tC2'),c3=$('#tC3');
+    c1.setAttribute('cx',150);c1.setAttribute('cy',top-R*0.35);c1.setAttribute('r',R);
+    c2.setAttribute('cx',150-R*0.78);c2.setAttribute('cy',top+R*0.1);c2.setAttribute('r',R*0.72);
+    c3.setAttribute('cx',150+R*0.78);c3.setAttribute('cy',top+R*0.1);c3.setAttribute('r',R*0.72);
+    $('#tFruit').setAttribute('opacity',g>=6.99?1:0);
+    shown=g;
+  }
+  function growTo(g){
+    if(anim)cancelAnimationFrame(anim);
+    var from=shown,t0=null,dur=900;
+    if(Math.abs(g-from)<0.01){draw(g);return}
+    (function step(t){
+      if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);
+      draw(from+(g-from)*k);
+      if(k<1)anim=requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  /* ---- эффекты ---- */
+  function fx(type){
+    var box=$('#fFx'),n=type==='water'?12:14;
+    for(var i=0;i<n;i++){
+      var e=document.createElement('i');
+      e.className='fx '+(type==='water'?'drop':(i%3===0?'spark':'gran'));
+      e.style.left=(Math.random()*110-55)+'px';e.style.top=(Math.random()*30-14)+'px';
+      e.style.setProperty('--dx',(Math.random()*16-8)+'px');
+      e.style.setProperty('--t',(0.7+Math.random()*0.5).toFixed(2)+'s');
+      e.style.setProperty('--dl',(Math.random()*0.5).toFixed(2)+'s');
+      box.appendChild(e);
+      (function(el){setTimeout(function(){el.remove()},1800)})(e);
+    }
+    if(type==='water'){
+      $('#fScene').classList.add('wet');
+      var a=$('#fActs');a.classList.remove('pour');void a.offsetWidth;a.classList.add('pour');
+    }
+  }
+  function floatTxt(t){
+    var f=document.createElement('span');f.className='f-float';f.textContent=t;
+    f.style.marginLeft='-30px';$('#fScene').appendChild(f);setTimeout(function(){f.remove()},1200);
+  }
+  function confetti(){
+    var colors=['#5aae3f','#f0b429','#2f80c4','#e9484a'],host=$('#fEnd');
+    $$('.conf',host).forEach(function(c){c.remove()});
+    for(var i=0;i<26;i++){
+      var s=document.createElement('i');s.className='conf';
+      s.style.setProperty('--x',(Math.random()*100).toFixed(1)+'%');
+      s.style.setProperty('--t',(1.8+Math.random()*1.4).toFixed(2)+'s');
+      s.style.setProperty('--c',colors[i%4]);
+      s.style.animationDelay=(Math.random()*0.7).toFixed(2)+'s';
+      host.appendChild(s);
+    }
+  }
+
+  /* ---- отрисовка по данным сервера ---- */
+  function render(){
+    var S=window.EkoApi.state,V=S&&S.forest;
+    if(!V)return;
+    $('#fStart').hidden=!!V.started;
+    if(!V.started){
+      if(anim)cancelAnimationFrame(anim);
+      draw(0);
+      $('#fDay').textContent='1';$('#fEarn').textContent='0';
+      $('#aWater').disabled=true;$('#aFert').disabled=true;
+      $('#aWater').setAttribute('aria-pressed','false');$('#aFert').setAttribute('aria-pressed','false');
+      $('#fRestart').hidden=true;$('#fDays').innerHTML='';say('');return;
+    }
+    var c=V.cur,fail=V.failed,over=V.over;
+    var today=V.days[Math.min(c,D)-1];
+    $('#fDay').textContent=Math.min(c,D);
+    $('#fEarn').textContent=V.earned;
+    var lock=fail||over;
+    var w=$('#aWater'),f=$('#aFert');
+    w.disabled=lock||!!today.w;f.disabled=lock||!!today.f;
+    w.setAttribute('aria-pressed',today.w?'true':'false');
+    f.setAttribute('aria-pressed',today.f?'true':'false');
+    $('#fScene').classList.toggle('wet',!!today.w&&!lock);
+    $('#fRestart').hidden=!(fail||V.bonus);
+    $('#fDays').innerHTML=V.days.map(function(d,i){
+      var n=i+1,cl='day',inner=n,sub='',ok=!!(d.w&&d.f);
+      if(ok){cl+=' done';inner=CHECK;sub='+'+d.g}
+      else if(n<c){cl+=' missed';inner='×'}
+      if(n===c&&!over)cl+=' today';
+      return '<li class="'+cl+'"><span class="dot">'+inner+'</span><span>'+(n===c&&!over?'Сегодня':'День '+n)+'</span><small>'+(sub||' ')+'</small></li>';
+    }).join('');
+    growTo(V.growth);
+    if(V.bonus)say('Неделя пройдена, дерево выросло!','ok');
+    else if(fail)say('Ты пропустил день, поэтому бонус 500 ЭКО недоступен. Начни неделю заново.','bad');
+    else if(today.w&&today.f)say('На сегодня всё сделано. Возвращайся завтра!','ok');
+    else if(today.w)say('Росток полит. Теперь удобри его.');
+    else if(today.f)say('Росток удобрен. Теперь полей его.');
+    else say('День '+c+' из '+D+'. Полей и удобри росток.');
+  }
+
+  function act(type){
+    if(busy)return;busy=true;
+    window.EkoApi.forestAct(type).then(function(r){
+      fx(type);
+      if(r.dayGranted)setTimeout(function(){floatTxt('+'+r.dayGranted+' ЭКО')},500);
+      if(r.bonusGranted)setTimeout(finish,1700);
+    },function(e){
+      say(window.EkoApi.errText(e.code),'bad');window.EkoApi.refresh();
+    }).then(function(){busy=false});
+  }
+  function finish(){
+    var V=window.EkoApi.state.forest,R=window.Rules;
+    $('#fEndTotal').textContent='Всего за неделю: '+V.earned+' ЭКО (≈ '+R.usd(R.cents(V.earned))+')';
+    $('#fEnd').hidden=false;confetti();
+  }
+  function restart(){
+    window.EkoApi.forestPlant().then(function(){
+      $('#fEnd').hidden=true;shown=0;render();
+    },function(e){say(window.EkoApi.errText(e.code),'bad')});
+  }
+
+  function route(){
+    setTimeout(function(){
+      if((location.hash||'')==='#forest'){$('#fEnd').hidden=true;render();window.EkoApi.refresh().then(render,function(){})}
+    },0);
+  }
+  function init(){
+    msgEl=$('#fMsg');if(!msgEl)return;
+    var E=window.EkoApi;
+    $('#aWater').addEventListener('click',function(){act('water')});
+    $('#aFert').addEventListener('click',function(){act('fert')});
+    $('#fPlant').addEventListener('click',restart);
+    $('#fNew').addEventListener('click',restart);
+    $('#fRestart').addEventListener('click',restart);
+    E.on(function(){if(!$('#view-forest').hidden)render()});
+    window.addEventListener('hashchange',route);
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden&&!$('#view-forest').hidden)E.refresh().then(render,function(){});
+    });
+    E.ready.then(function(){render();route()});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+(function(){
+  var R=window.Rules,E=window.EkoApi,C=R.CONFIG;
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var fmt=function(n){return Number(n).toLocaleString('ru-RU')};
+  var usdOf=function(n){return '≈ '+R.usd(R.cents(n))};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var LVL=C.LEVELS.map(function(l){return l.name});
+  function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
+  function when(t){
+    var d=new Date(t);
+    return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  }
+
+  /* ---------- Telegram ---------- */
+  var tgw=window.Telegram&&window.Telegram.WebApp;
+  if(tgw){try{tgw.ready();tgw.expand()}catch(e){}}
+  $$('[data-pts]').forEach(function(e){e.textContent='…'});
+  $$('[data-usd]').forEach(function(e){e.textContent=''});
+
+  /* ---------- очки, уровень, лимит дня ---------- */
+  var lastBal=null;
+  function renderState(s){
+    if(!s)return;
+    var bal=s.user.balance,earned=s.user.earned,i=s.user.level,next=C.LEVELS[i+1];
+    $$('[data-pts]').forEach(function(e){e.textContent=fmt(bal)});
+    $$('[data-usd]').forEach(function(e){e.textContent=usdOf(bal)});
+    $('#lvlName').textContent='Уровень '+(i+1)+' — '+LVL[i];
+    if(next){
+      var pct=Math.min(100,Math.round(earned/next.at*100));
+      $('#barFill').style.width=pct+'%';$('#bar').setAttribute('aria-valuenow',pct);
+      $('#lvlNext').textContent='До следующего уровня: '+fmt(next.at-earned)+' ЭКО';
+      $('#lvlRange').textContent=fmt(earned)+' / '+fmt(next.at);
+    }else{
+      $('#barFill').style.width='100%';$('#bar').setAttribute('aria-valuenow',100);
+      $('#lvlNext').textContent='Максимальный уровень';$('#lvlRange').textContent=fmt(earned);
+    }
+    $('#todayVal').textContent=fmt(s.today.total);
+    $('#todayCap').textContent=fmt(s.today.cap);
+    var cm=E.community||{points:0,cents:0};
+    $('#comm').textContent=fmt(cm.points)+' ЭКО';
+    $('#commUsd').textContent=R.usd(cm.cents);
+    if(lastBal!==null&&bal>lastBal){var c=$('.chip');c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}
+    lastBal=bal;
+    donRender();
+  }
+
+  /* ---------- рейтинг ---------- */
+  var period='all';
+  function loadBoard(){
+    E.rating(period).then(function(r){
+      var rows=r.rows||[];
+      $('#board').innerHTML=rows.length?rows.map(function(p){
+        var rk=p.rank<=3?'<span class="medal g'+p.rank+'">'+p.rank+'</span>':'<span class="rk">'+p.rank+'</span>';
+        var nm=esc(p.name);
+        return '<li class="row'+(p.you?' me':'')+'">'+rk+'<span class="who"><span class="av" style="--h:'+hue(p.name)+'">'+esc(String(p.name).charAt(0))+'</span><span><b>'+nm+'</b><small>'+esc(LVL[p.level]||'')+'</small></span></span><span class="pt num"><b>'+fmt(p.points)+' ЭКО</b><small>'+usdOf(p.points)+'</small></span></li>';
+      }).join(''):'<li class="row-empty">Пока никого нет. Сыграй в игру и стань первым!</li>';
+      $('#myPts').textContent=fmt(r.me.points);
+      $('#myRank').textContent=r.me.rank?'(место '+r.me.rank+')':'(пока вне рейтинга)';
+      var need='';
+      if(!r.me.rank||r.me.rank>10){
+        if(rows.length>=10&&r.tenth>0)need='Чтобы войти в топ-10, нужно ещё '+fmt(Math.max(1,r.tenth-r.me.points+1))+' ЭКО.';
+        else if(rows.length<10)need='В топ-10 ещё есть свободные места.';
+      }
+      $('#myNeed').textContent=need;
+      $('#rateNote').textContent=E.mode==='demo'?'Игроки в демо-режиме показаны для примера.':'Рейтинг считается по заработанным баллам. Пожертвования его не уменьшают.';
+    },function(){$('#board').innerHTML='<li class="row-empty">Не удалось загрузить рейтинг.</li>'});
+  }
+  $$('#view-rating .tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('#view-rating .tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      period=b.dataset.p;loadBoard();
+    });
+  });
+  function loadMini(){
+    E.rating('week').then(function(r){
+      var rows=(r.rows||[]).slice(0,3);
+      $('#miniTop').innerHTML=rows.length?rows.map(function(p){
+        return '<li><span class="medal g'+p.rank+'">'+p.rank+'</span><span class="nm">'+esc(p.name)+'</span><span class="pp num">'+fmt(p.points)+' ЭКО</span></li>';
+      }).join(''):'<li><span class="nm" style="color:var(--muted)">Пока никого. Стань первым!</span></li>';
+    },function(){});
+  }
+
+  /* ---------- пожертвования ---------- */
+  var donIn=$('#donIn');
+  function bal(){return E.state?E.state.user.balance:0}
+  function donVal(){var v=donIn.value.trim();if(v==='')return 0;var n=Number(v);return isFinite(n)?n:NaN}
+  function donCheck(show){
+    var n=donVal(),msg='';
+    if(isNaN(n)||n<0||Math.floor(n)!==n)msg='Введи целое число баллов.';
+    else if(n>0&&n<C.MIN_DONATION)msg='Минимум: '+C.MIN_DONATION+' ЭКО.';
+    else if(n>bal())msg='Не хватает баллов: у тебя '+fmt(bal())+' ЭКО.';
+    else if(show&&n===0)msg='Введи, сколько ЭКО отдать.';
+    $('#donEq').textContent='= '+R.usd(R.cents(n>0&&!isNaN(n)?n:0));
+    $('#donErr').textContent=(show||n>0)?msg:'';
+    $$('#donChips button').forEach(function(b){
+      var v=b.dataset.v==='max'?bal():Number(b.dataset.v);
+      b.disabled=v<C.MIN_DONATION||v>bal();
+    });
+    return {n:n,ok:!msg&&n>=C.MIN_DONATION};
+  }
+  function donReset(){$('#donAsk').hidden=true;$('#donBtn').hidden=false;$('#donYes').disabled=false}
+  donIn.addEventListener('input',function(){donReset();donCheck(false)});
+  $('#donChips').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;
+    donIn.value=b.dataset.v==='max'?bal():b.dataset.v;donReset();donCheck(false);
+  });
+  $('#donBtn').addEventListener('click',function(){
+    var r=donCheck(true);if(!r.ok)return;
+    $('#donAskTxt').textContent='Отдать '+fmt(r.n)+' ЭКО ('+R.usd(R.cents(r.n))+') на поддержку природы? Это действие нельзя отменить.';
+    $('#donOk').hidden=true;$('#donAsk').hidden=false;$('#donBtn').hidden=true;
+  });
+  $('#donNo').addEventListener('click',donReset);
+  var okTimer;
+  $('#donYes').addEventListener('click',function(){
+    var r=donCheck(true);if(!r.ok){donReset();return}
+    $('#donYes').disabled=true;
+    E.donate(r.n).then(function(){
+      donIn.value='';donReset();donCheck(false);
+      $('#donOkTxt').textContent='Спасибо! Ты пожертвовал '+fmt(r.n)+' ЭКО ('+R.usd(R.cents(r.n))+') на поддержку природы.';
+      $('#donOk').hidden=false;clearTimeout(okTimer);okTimer=setTimeout(function(){$('#donOk').hidden=true},9000);
+    },function(e){
+      donReset();$('#donErr').textContent=E.errText(e.code);
+    });
+  });
+  function donRender(){
+    var list=E.donations||[],total=0,cents=0;
+    list.forEach(function(d){total+=d.points;cents+=d.cents});
+    $('#donTotal').textContent=list.length?'Всего ты пожертвовал: '+fmt(total)+' ЭКО ('+R.usd(cents)+').':'Пока нет. Начни с '+C.MIN_DONATION+' ЭКО.';
+    $('#donList').innerHTML=list.map(function(d){
+      return '<li><span class="nm">'+when(d.at)+'</span><span class="pp num">'+fmt(d.points)+' ЭКО · '+R.usd(d.cents)+'</span></li>';
+    }).join('');
+    donCheck(false);
+  }
+
+  /* ---------- страницы ---------- */
+  var VIEWS=['home','rating','why','sort','forest','quiz','donate'];
+  var backBound=false;
+  function show(name,keepScroll){
+    VIEWS.forEach(function(v){$('#view-'+v).hidden=(v!==name)});
+    $$('[data-nav]').forEach(function(a){
+      if(a.dataset.nav===name){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}
+    });
+    if(!keepScroll)window.scrollTo(0,0);
+    if(name==='rating')loadBoard();
+    if(name==='home')loadMini();
+    if(name==='donate'){E.refresh().then(donRender,function(){})}
+    if(tgw&&tgw.BackButton){
+      try{
+        if(!backBound){tgw.BackButton.onClick(function(){location.hash='#home'});backBound=true}
+        if(name==='home')tgw.BackButton.hide();else tgw.BackButton.show();
+      }catch(e){}
+    }
+  }
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    show(VIEWS.indexOf(h)>-1?h:'home');
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-jump]').forEach(function(b){
+    b.addEventListener('click',function(){
+      show('home',true);
+      try{history.replaceState(null,'','#home')}catch(err){}
+      var el=document.getElementById(b.dataset.jump);
+      if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    });
+  });
+
+  $('#howBtn').addEventListener('click',function(){
+    var box=$('#how'),open=box.hidden;
+    box.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');
+  });
+
+  /* ---------- запуск ---------- */
+  E.on(renderState);
+  E.ready.then(function(){
+    renderState(E.state);
+    var bar=$('#demoBar');
+    if(E.mode==='demo'){
+      bar.textContent=E.reason==='tg'?'Открой приложение через Telegram-бота, чтобы баллы сохранялись.':'Демо-режим: баллы хранятся только на этом устройстве и не идут в пожертвования.';
+      bar.hidden=false;
+      $('#donNote').textContent='Демо-режим: пожертвование сохраняется только на этом устройстве, админ его не получит.';
+    }else{
+      $('#donNote').textContent='Пожертвования идут на поддержку природы. Админ получает сообщение в Telegram сразу после твоего пожертвования.';
+    }
+    var h=(location.hash||'').replace('#','');
+    if(h==='rating')loadBoard();
+    if(h===''||h==='home')loadMini();
+  });
+})();
+</script>
+
+</body></html>
